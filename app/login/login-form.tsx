@@ -59,10 +59,11 @@ export default function LoginForm({ next }: { next: string }) {
     setWait(RESEND_SECONDS)
   }
 
-  async function verify(e: React.FormEvent) {
-    e.preventDefault()
+  async function verify(e?: React.FormEvent, filled?: string) {
+    e?.preventDefault()
+    if (busy) return
     setError(null)
-    const token = code.replace(/\s/g, '')
+    const token = (filled ?? code).replace(/\s/g, '')
     if (!codeSchema.safeParse(token).success) {
       setError('الرمز أرقام فقط (٦ أرقام أو أكثر).')
       return
@@ -125,7 +126,14 @@ export default function LoginForm({ next }: { next: string }) {
           pattern="\d*"
           className="n"
           value={code}
-          onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))}
+          onChange={(e) => {
+            const digits = e.target.value.replace(/\D/g, '')
+            // Code filled from the keyboard suggestion or pasted in one go:
+            // sign in straight away, no extra tap. Typing digit by digit waits for «دخول».
+            const filledAtOnce = digits.length - code.length >= 4 && codeSchema.safeParse(digits).success
+            setCode(digits)
+            if (filledAtOnce) verify(undefined, digits)
+          }}
         />
       </div>
       <label className="check">
