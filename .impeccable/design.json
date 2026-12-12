@@ -1,0 +1,367 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T17:16:30.236084+00:00",
+  "title": "Design System: مواسم (Mawasem)",
+  "extensions": {
+    "colorMeta": {
+      "agenda-paper": {
+        "role": "neutral",
+        "displayName": "Agenda Paper",
+        "canonical": "oklch(98.5% 0.004 91.4)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#262523",
+          "#434240",
+          "#62615f",
+          "#838280",
+          "#a6a5a2",
+          "#cac9c6",
+          "#efeeed"
+        ]
+      },
+      "night-ink": {
+        "role": "neutral",
+        "displayName": "Night Ink",
+        "canonical": "oklch(28.0% 0.027 251.0)",
+        "tonalRamp": [
+          "#060c12",
+          "#1b2632",
+          "#374350",
+          "#566370",
+          "#778492",
+          "#99a7b6",
+          "#bdcbdb",
+          "#e7f0f9"
+        ]
+      },
+      "margin-gray": {
+        "role": "neutral",
+        "displayName": "Margin Gray",
+        "canonical": "oklch(56.3% 0.020 256.3)",
+        "tonalRamp": [
+          "#080b10",
+          "#1f262f",
+          "#3b434d",
+          "#5a626d",
+          "#7b838e",
+          "#9da6b2",
+          "#c1cad6",
+          "#e9eff6"
+        ]
+      },
+      "ruled-line": {
+        "role": "neutral",
+        "displayName": "Ruled Line",
+        "canonical": "oklch(88.3% 0.013 86.8)",
+        "tonalRamp": [
+          "#0d0b08",
+          "#28251e",
+          "#45423a",
+          "#646159",
+          "#86827a",
+          "#a8a59c",
+          "#cdc9c0",
+          "#f1eee9"
+        ]
+      },
+      "desk-blotter": {
+        "role": "neutral",
+        "displayName": "Desk Blotter",
+        "canonical": "oklch(95.8% 0.007 88.6)",
+        "tonalRamp": [
+          "#0c0b09",
+          "#262521",
+          "#43423e",
+          "#63615d",
+          "#84827e",
+          "#a7a5a0",
+          "#cbc9c4",
+          "#efeeeb"
+        ]
+      },
+      "seal-red": {
+        "role": "error",
+        "displayName": "Seal Red",
+        "canonical": "oklch(48.6% 0.129 31.3)",
+        "tonalRamp": [
+          "#230000",
+          "#530000",
+          "#781b0e",
+          "#9d3f30",
+          "#c36150",
+          "#ea8472",
+          "#ffa895",
+          "#ffdccf"
+        ]
+      },
+      "gulf-blue": {
+        "role": "primary",
+        "displayName": "Gulf Blue",
+        "canonical": "oklch(47.2% 0.058 244.9)",
+        "tonalRamp": [
+          "#010c19",
+          "#07273f",
+          "#26455f",
+          "#456580",
+          "#6586a3",
+          "#87a9c7",
+          "#aaceed",
+          "#dcf2ff"
+        ]
+      },
+      "sidr-green": {
+        "role": "secondary",
+        "displayName": "Sidr Green",
+        "canonical": "oklch(60.5% 0.047 148.0)",
+        "tonalRamp": [
+          "#040e05",
+          "#132b17",
+          "#304934",
+          "#4f6952",
+          "#708b73",
+          "#92ae95",
+          "#b5d2b8",
+          "#e2f4e4"
+        ]
+      },
+      "desert-sand": {
+        "role": "tertiary",
+        "displayName": "Desert Sand",
+        "canonical": "oklch(68.3% 0.087 76.2)",
+        "tonalRamp": [
+          "#170700",
+          "#3c1c00",
+          "#5c3a00",
+          "#7d5a20",
+          "#a07b43",
+          "#c49e66",
+          "#eac289",
+          "#ffebc8"
+        ]
+      },
+      "dusk-plum": {
+        "role": "tertiary",
+        "displayName": "Dusk Plum",
+        "canonical": "oklch(50.9% 0.055 335.6)",
+        "tonalRamp": [
+          "#130610",
+          "#351a2f",
+          "#54374d",
+          "#75556d",
+          "#98768f",
+          "#bc99b2",
+          "#e1bcd7",
+          "#fde7f7"
+        ]
+      },
+      "coral-stone": {
+        "role": "tertiary",
+        "displayName": "Coral Stone",
+        "canonical": "oklch(64.8% 0.012 256.7)",
+        "tonalRamp": [
+          "#090b0e",
+          "#21252b",
+          "#3e4248",
+          "#5d6268",
+          "#7e838a",
+          "#a0a5ad",
+          "#c4cad1",
+          "#ebeff3"
+        ]
+      },
+      "agenda-paper-dark": {
+        "role": "neutral",
+        "displayName": "Agenda Paper (dark)",
+        "canonical": "oklch(21.3% 0.007 258.4)",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#232528",
+          "#404246",
+          "#5f6165",
+          "#808286",
+          "#a2a5a9",
+          "#c6c9cd",
+          "#edeef1"
+        ]
+      },
+      "night-ink-dark": {
+        "role": "neutral",
+        "displayName": "Night Ink (dark)",
+        "canonical": "oklch(91.6% 0.010 87.5)",
+        "tonalRamp": [
+          "#0c0b08",
+          "#272520",
+          "#44423c",
+          "#64615b",
+          "#85827c",
+          "#a8a59e",
+          "#ccc9c2",
+          "#f0eeea"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Campaign and page title."
+      },
+      "headline": {
+        "displayName": "Day numeral",
+        "purpose": "Light tabular day numbers in agenda rows."
+      },
+      "title": {
+        "displayName": "Section title",
+        "purpose": "Section and month headings over an ink rule."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Rows, inputs (16px), messages."
+      },
+      "label": {
+        "displayName": "Margin note",
+        "purpose": "Labels, notes, secondary lines in Margin Gray."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "fade",
+        "value": "opacity .2s",
+        "purpose": "Only transition in use; all motion disabled under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "logo-compact",
+        "value": "420px"
+      },
+      {
+        "name": "grid-single",
+        "value": "520px"
+      },
+      {
+        "name": "item-row-stack",
+        "value": "560px"
+      },
+      {
+        "name": "container-max",
+        "value": "760px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one primary action of a view (copy message, send code).",
+      "html": "<button class=\"ds-btn-primary\">نسخ الرسالة</button>",
+      "css": ".ds-btn-primary{font:600 16px/1.6 Mada,system-ui,sans-serif;background:var(--b-blue,#3f5f7a);border:1px solid var(--b-blue,#3f5f7a);color:var(--bg,#fbfaf7);padding:8px 14px;min-height:44px;border-radius:0;cursor:pointer}.ds-btn-primary:hover{opacity:.9}.ds-btn-primary:focus-visible{outline:2px solid var(--ink,#1f2a36);outline-offset:2px}"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Default forward action: add item, add supplier, open WhatsApp.",
+      "html": "<button class=\"ds-btn-outline\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg>منتج</button>",
+      "css": ".ds-btn-outline{font:600 16px/1.6 Mada,system-ui,sans-serif;background:var(--bg,#fbfaf7);border:1px solid var(--b-sage,#6f8a72);color:var(--b-sage,#6f8a72);padding:8px 14px;min-height:44px;border-radius:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}.ds-btn-outline:hover{background:var(--soft,#f3f1ec)}.ds-btn-outline:focus-visible{outline:2px solid var(--ink,#1f2a36);outline-offset:2px}"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Reversible step back: don't need, cancel, back.",
+      "html": "<button class=\"ds-btn-quiet\">ما أحتاج</button>",
+      "css": ".ds-btn-quiet{font:600 16px/1.6 Mada,system-ui,sans-serif;background:var(--bg,#fbfaf7);border:1px solid var(--b-stone,#8a8f96);color:var(--b-stone,#8a8f96);padding:8px 14px;min-height:44px;border-radius:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}.ds-btn-quiet:hover{background:var(--soft,#f3f1ec)}.ds-btn-quiet:focus-visible{outline:2px solid var(--ink,#1f2a36);outline-offset:2px}"
+    },
+    {
+      "name": "Danger Button",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Leave or remove; confirmed by a second press.",
+      "html": "<button class=\"ds-btn-danger\">مغادرة الجهة</button>",
+      "css": ".ds-btn-danger{font:600 16px/1.6 Mada,system-ui,sans-serif;background:var(--bg,#fbfaf7);border:1px solid var(--red,#9b3d2e);color:var(--red,#9b3d2e);padding:8px 14px;min-height:44px;border-radius:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}.ds-btn-danger:hover{background:var(--soft,#f3f1ec)}.ds-btn-danger:focus-visible{outline:2px solid var(--ink,#1f2a36);outline-offset:2px}"
+    },
+    {
+      "name": "Underline Input",
+      "kind": "input",
+      "refersTo": "input-underline",
+      "description": "A line to write on, label above in margin gray.",
+      "html": "<label class=\"ds-field\" dir=\"rtl\"><span>المنتج</span><input placeholder=\"مثلاً: علب هدايا\"></label>",
+      "css": ".ds-field{display:block;font:400 13px/1.6 Mada,system-ui,sans-serif;color:var(--mute,#6e7681)}.ds-field input{display:block;width:100%;font:400 16px/1.6 Mada,system-ui,sans-serif;color:var(--ink,#1f2a36);background:var(--bg,#fbfaf7);border:0;border-bottom:1px solid var(--ink,#1f2a36);border-radius:0;padding:8px 2px;min-height:44px}.ds-field input:focus-visible{outline:2px solid var(--ink,#1f2a36);outline-offset:2px}"
+    },
+    {
+      "name": "Tab Navigation",
+      "kind": "nav",
+      "refersTo": "nav-tab-current",
+      "description": "Full-width framed strip; current tab filled Gulf Blue.",
+      "html": "<nav class=\"ds-nav\" dir=\"rtl\"><a href=\"#\" aria-current=\"page\">الأجندة</a><a href=\"#\">الحملات</a><a href=\"#\">الفريق</a></nav>",
+      "css": ".ds-nav{display:flex;border:1px solid var(--ink,#1f2a36);font:600 16px/1.6 Mada,system-ui,sans-serif}.ds-nav a{flex:1;display:flex;align-items:center;justify-content:center;min-height:44px;color:var(--ink,#1f2a36);text-decoration:none;border-inline-start:1px solid var(--ink,#1f2a36)}.ds-nav a:first-child{border-inline-start:0}.ds-nav a:hover{background:var(--soft,#f3f1ec)}.ds-nav a[aria-current=page]{background:var(--b-blue,#3f5f7a);color:var(--bg,#fbfaf7)}"
+    },
+    {
+      "name": "Agenda Row",
+      "kind": "custom",
+      "description": "Signature row: light day numeral, hairline, occasion and countdown.",
+      "html": "<div class=\"ds-arow\" dir=\"rtl\"><div class=\"ds-day\"><b>26</b><small>فبراير</small></div><div><b class=\"ds-what\">اليوم الوطني</b><p>ابدأ التصميم بعد 23 يوم</p></div></div>",
+      "css": ".ds-arow{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--rule,#dcd8cf);font-family:Mada,system-ui,sans-serif;color:var(--ink,#1f2a36)}.ds-day{text-align:center;border-inline-end:1px solid var(--rule,#dcd8cf);padding-inline-end:12px}.ds-day b{display:block;font-size:30px;line-height:1;font-weight:300;font-variant-numeric:tabular-nums}.ds-day small{color:var(--mute,#6e7681);font-size:13px}.ds-what{font-weight:600;font-size:17px}.ds-arow p{margin:2px 0 0;font-size:13px;color:var(--mute,#6e7681)}"
+    },
+    {
+      "name": "Hint Card",
+      "kind": "card",
+      "refersTo": "hint-card",
+      "description": "Blotter-tinted question with add / don't need.",
+      "html": "<div class=\"ds-hint\" dir=\"rtl\"><p>تحتاج فاليه باركنج؟</p><div><button class=\"ds-hint-add\">أضف: فاليه</button><button class=\"ds-hint-skip\">ما أحتاج</button></div></div>",
+      "css": ".ds-hint{font-family:Mada,system-ui,sans-serif;background:var(--soft,#f3f1ec);border:1px solid color-mix(in srgb,var(--b-sand,#b8925a) 45%,var(--rule,#dcd8cf));padding:10px 12px 12px;color:var(--ink,#1f2a36)}.ds-hint p{margin:0 0 10px;font-weight:600}.ds-hint div{display:flex;gap:8px;flex-wrap:wrap}.ds-hint button{font:600 16px/1.6 inherit;background:var(--bg,#fbfaf7);min-height:44px;padding:8px 14px;border-radius:0;cursor:pointer}.ds-hint-add{border:1px solid var(--b-sage,#6f8a72);color:var(--b-sage,#6f8a72)}.ds-hint-skip{border:1px solid var(--b-stone,#8a8f96);color:var(--b-stone,#8a8f96)}.ds-hint button:hover{background:var(--soft,#f3f1ec)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Preparation Desk",
+    "overview": "Mawasem looks like a quiet work desk the week before a season: a ruled agenda open on warm paper, a pen in dark ink, a short checklist, and a message to a supplier ready to go. Structure comes from ruled lines, not boxes or shadows; color is ink from the Kuwaiti landscape, each kept for one kind of action.",
+    "keyCharacteristics": [
+      "Warm paper background, dark blue-black ink, hairline rules for structure.",
+      "Square corners on every control; outlined buttons, underlined inputs.",
+      "One column, max 760px, the same layout on phone and desk.",
+      "Five landscape inks, each with a fixed job; solid fill only for the primary action and the current tab.",
+      "No shadows, no gradients, no rounded cards."
+    ],
+    "rules": [
+      {
+        "name": "The One Solid Rule",
+        "body": "Only Gulf Blue is ever a filled background, and only for the single primary action of a view or the current tab.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink-Per-Job Rule",
+        "body": "Green moves forward, stone steps back, sand suggests, red warns.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Dates Rule",
+        "body": "Every date, quantity and count uses tabular numerals.",
+        "section": "typography"
+      },
+      {
+        "name": "The Paper-Flat Rule",
+        "body": "If something needs to stand apart, give it a rule or the blotter tint, never a shadow or a floating card.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep every control square, outlined, and at least 44px tall.",
+      "Do pick button ink by action: Gulf Blue fill for the one primary action, Sidr Green to move forward, Coral Stone to step back, Seal Red to remove.",
+      "Do separate content with rules (hairline rows, ink rule under titles) instead of boxes.",
+      "Do use tabular numerals for dates, counts and quantities.",
+      "Do keep inputs at 16px and labels at 13px Margin Gray above them.",
+      "Do use the logo from public/logo/svg/ as is: ink version on light, paper version on dark, at least 110px wide."
+    ],
+    "donts": [
+      "Don't add shadows, gradients, glass, or rounded corners.",
+      "Don't fill a button with any color other than Gulf Blue.",
+      "Don't add a thick colored stripe on the side of cards or alerts; frame with a hairline instead.",
+      "Don't use emoji or text glyphs (×, +, →) as icons; use the authored SVG set.",
+      "Don't recolor, rotate or stretch the logo.",
+      "Don't introduce a second typeface; Mada covers every role.",
+      "Don't extend the current drift where deleting a campaign uses Dusk Plum while other removals use Seal Red; new destructive actions use Seal Red."
+    ]
+  }
+}

@@ -1,3 +1,4 @@
+import Logo from '@/components/logo'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
@@ -17,7 +18,9 @@ export default async function Onboarding({ searchParams }: { searchParams: Promi
     <>
       <header className="hdr">
         <div className="wrap top">
-          <h1>مواسم</h1>
+          <h1>
+            <Logo />
+          </h1>
           <span className="yr">
             <bdi dir="ltr">{user.email}</bdi>
           </span>

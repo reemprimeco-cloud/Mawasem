@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Logo from './logo'
 import { signOut, switchOrg } from '@/app/actions'
 import type { OrgMembership } from '@/lib/session'
 import { fmt, todayInKuwait } from '@/lib/plan'
@@ -18,7 +19,9 @@ export default function AppHeader({
       <div className="wrap">
         <div className="top">
           <h1>
-            <Link href="/">مواسم</Link>
+            <Link href="/" aria-label="مواسم: الأجندة">
+              <Logo />
+            </Link>
           </h1>
           <span className="yr">اليوم {today}</span>
         </div>
@@ -40,7 +43,7 @@ export default function AppHeader({
               </button>
             </form>
           ) : (
-            <span>{current.name}</span>
+            <bdi>{current.name}</bdi>
           )}
           <form action={signOut}>
             <button className="link" type="submit">

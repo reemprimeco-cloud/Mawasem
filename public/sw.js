@@ -1,6 +1,6 @@
 // مواسم service worker: offline shell + web push
-const CACHE = 'mawasem-shell-v1';
-const SHELL = ['/', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/apple-touch-icon.png'];
+const CACHE = 'mawasem-shell-v2';
+const SHELL = ['/', '/site.webmanifest', '/icons/icon-192.png', '/icons/apple-touch-icon-180.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -43,8 +43,8 @@ self.addEventListener('push', (e) => {
   e.waitUntil(
     self.registration.showNotification(d.title || 'مواسم', {
       body: d.body || '',
-      icon: '/icons/icon-192.png',
-      badge: '/icons/favicon-32.png',
+      icon: '/icons/notification-icon-192.png',
+      badge: '/icons/notification-badge-96.png',
       tag: d.tag || 'mawasem',
       lang: 'ar',
       dir: 'rtl',

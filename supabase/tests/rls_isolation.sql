@@ -192,5 +192,182 @@ begin
 end $$;
 
 reset role;
+
+-- ---------- suppliers, hints, types (step 5) ----------
+-- A: supplier on campaign A; a second campaign A2; dismiss a hint.
+select set_config('request.jwt.claims',
+  '{"sub":"00000000-0000-0000-0000-00000000000a","role":"authenticated"}', true);
+set local role authenticated;
+
+with s as (
+  insert into public.campaign_suppliers (campaign_id, org_id, name, phone)
+  values (current_setting('t.camp_a')::uuid, current_setting('t.org_a')::uuid, 'مطبعة', '+965 1234 5678')
+  returning id)
+select set_config('t.sup_a', id::text, true) from s;
+with c as (
+  insert into public.campaigns (org_id, occasion_id, sale_date, campaign_type)
+  values (current_setting('t.org_a')::uuid, 'ram', '2027-01-29', 'agency_events')
+  returning id)
+select set_config('t.camp_a2', id::text, true) from c;
+insert into public.dismissed_hints (campaign_id, org_id, rule_id)
+values (current_setting('t.camp_a2')::uuid, current_setting('t.org_a')::uuid, 'ae-valet');
+
+do $$
+declare n int;
+begin
+  -- an item of campaign A2 cannot use campaign A's supplier
+  begin
+    insert into public.campaign_items (campaign_id, org_id, name, supplier_id)
+    values (current_setting('t.camp_a2')::uuid, current_setting('t.org_a')::uuid, 'x', current_setting('t.sup_a')::uuid);
+    raise exception 'FAIL: item used supplier of another campaign';
+  exception when foreign_key_violation then null;
+  end;
+  -- same campaign works; deleting the supplier un-assigns the item
+  insert into public.campaign_items (campaign_id, org_id, name, supplier_id)
+  values (current_setting('t.camp_a')::uuid, current_setting('t.org_a')::uuid, 'رول أب', current_setting('t.sup_a')::uuid);
+  select count(*) into n from public.type_templates where campaign_type = 'agency_events';
+  if n = 0 then raise exception 'FAIL: member cannot read type templates'; end if;
+  select count(*) into n from public.campaign_types;
+  if n <> 7 then raise exception 'FAIL: member cannot read campaign types'; end if;
+end $$;
+
+reset role;
+
+-- C: an outsider with no membership sees and changes nothing.
+insert into auth.users (id, email, aud, role) values
+  ('00000000-0000-0000-0000-00000000000c', 'rls-c@test.local', 'authenticated', 'authenticated');
+select set_config('request.jwt.claims',
+  '{"sub":"00000000-0000-0000-0000-00000000000c","role":"authenticated"}', true);
+set local role authenticated;
+
+do $$
+declare n int;
+begin
+  select count(*) into n from public.campaign_suppliers;
+  if n <> 0 then raise exception 'FAIL: C reads A suppliers'; end if;
+  select count(*) into n from public.dismissed_hints;
+  if n <> 0 then raise exception 'FAIL: C reads A dismissed hints'; end if;
+  update public.campaign_suppliers set name = 'hacked' where id = current_setting('t.sup_a')::uuid;
+  get diagnostics n = row_count;
+  if n <> 0 then raise exception 'FAIL: C renamed A supplier'; end if;
+  delete from public.campaign_suppliers where id = current_setting('t.sup_a')::uuid;
+  get diagnostics n = row_count;
+  if n <> 0 then raise exception 'FAIL: C deleted A supplier'; end if;
+  begin
+    insert into public.campaign_suppliers (campaign_id, org_id, name)
+    values (current_setting('t.camp_a')::uuid, current_setting('t.org_a')::uuid, 'x');
+    raise exception 'FAIL: C added supplier to A campaign';
+  exception when insufficient_privilege then null;
+  end;
+  begin
+    insert into public.dismissed_hints (campaign_id, org_id, rule_id)
+    values (current_setting('t.camp_a')::uuid, current_setting('t.org_a')::uuid, 'ae-print');
+    raise exception 'FAIL: C dismissed hint on A campaign';
+  exception when insufficient_privilege then null;
+  end;
+  begin
+    insert into public.type_templates (id, campaign_type, category, name) values ('x', 'awareness', 'print', 'x');
+    raise exception 'FAIL: user wrote type_templates';
+  exception when insufficient_privilege then null;
+  end;
+  begin
+    truncate public.campaign_suppliers;
+    raise exception 'FAIL: C can truncate suppliers';
+  exception when insufficient_privilege then null;
+  end;
+end $$;
+
+reset role;
+
+-- B is a viewer of org A now: reads suppliers, cannot change them.
+select set_config('request.jwt.claims',
+  '{"sub":"00000000-0000-0000-0000-00000000000b","role":"authenticated"}', true);
+set local role authenticated;
+
+do $$
+declare n int;
+begin
+  select count(*) into n from public.campaign_suppliers where id = current_setting('t.sup_a')::uuid;
+  if n <> 1 then raise exception 'FAIL: viewer cannot read supplier'; end if;
+  update public.campaign_suppliers set name = 'x' where id = current_setting('t.sup_a')::uuid;
+  get diagnostics n = row_count;
+  if n <> 0 then raise exception 'FAIL: viewer renamed supplier'; end if;
+  begin
+    insert into public.campaign_suppliers (campaign_id, org_id, name)
+    values (current_setting('t.camp_a')::uuid, current_setting('t.org_a')::uuid, 'x');
+    raise exception 'FAIL: viewer added supplier';
+  exception when insufficient_privilege then null;
+  end;
+end $$;
+
+reset role;
+
+-- After A deletes its supplier, the item stays with supplier_id null.
+select set_config('request.jwt.claims',
+  '{"sub":"00000000-0000-0000-0000-00000000000a","role":"authenticated"}', true);
+set local role authenticated;
+delete from public.campaign_suppliers where id = current_setting('t.sup_a')::uuid;
+do $$
+declare n int;
+begin
+  select count(*) into n from public.campaign_items where name = 'رول أب' and supplier_id is null;
+  if n <> 1 then raise exception 'FAIL: deleting supplier did not un-assign item'; end if;
+end $$;
+
+reset role;
+
+-- Personal occasions: a campaign with a title and no shared occasion.
+select set_config('request.jwt.claims',
+  '{"sub":"00000000-0000-0000-0000-00000000000a","role":"authenticated"}', true);
+set local role authenticated;
+with c as (
+  insert into public.campaigns (org_id, title, campaign_type, sale_date)
+  values (current_setting('t.org_a')::uuid, 'حفلة خاصة', 'personal_event', current_date + 30)
+  returning id
+)
+select set_config('t.own_a', id::text, true) from c;
+do $$
+begin
+  begin
+    insert into public.campaigns (org_id, sale_date) values (current_setting('t.org_a')::uuid, current_date + 30);
+    raise exception 'FAIL: campaign without occasion or title';
+  exception when check_violation then null;
+  end;
+  update public.campaigns set title = 'حفلة تخرج' where id = current_setting('t.own_a')::uuid;
+  if not found then raise exception 'FAIL: owner could not rename personal occasion'; end if;
+end $$;
+reset role;
+
+-- Outsider C cannot see or change it.
+select set_config('request.jwt.claims',
+  '{"sub":"00000000-0000-0000-0000-00000000000c","role":"authenticated"}', true);
+set local role authenticated;
+do $$
+declare n int;
+begin
+  select count(*) into n from public.campaigns where id = current_setting('t.own_a')::uuid;
+  if n <> 0 then raise exception 'FAIL: outsider sees personal occasion'; end if;
+  update public.campaigns set title = 'x' where id = current_setting('t.own_a')::uuid;
+  if found then raise exception 'FAIL: outsider renamed personal occasion'; end if;
+end $$;
+reset role;
+
+-- Viewer B reads it but cannot create one.
+select set_config('request.jwt.claims',
+  '{"sub":"00000000-0000-0000-0000-00000000000b","role":"authenticated"}', true);
+set local role authenticated;
+do $$
+declare n int;
+begin
+  select count(*) into n from public.campaigns where id = current_setting('t.own_a')::uuid;
+  if n <> 1 then raise exception 'FAIL: viewer cannot read personal occasion'; end if;
+  begin
+    insert into public.campaigns (org_id, title, sale_date) values (current_setting('t.org_a')::uuid, 'x', current_date + 5);
+    raise exception 'FAIL: viewer created personal occasion';
+  exception when insufficient_privilege then null;
+  end;
+end $$;
+
+reset role;
 select 'RLS isolation: all checks passed' as result;
 rollback;

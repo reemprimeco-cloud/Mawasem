@@ -1,7 +1,10 @@
 import AppHeader from '@/components/app-header'
 import { requireOrg } from '@/lib/session'
+import Link from 'next/link'
 import { createCampaign } from '@/app/campaigns/actions'
-import { daysBetween, fmt, parseDate, planSteps, saleDateOf, todayInKuwait } from '@/lib/plan'
+import PersonalOccasionForm from '@/components/personal-occasion-form'
+import { campaignState, steps, type Done } from '@/lib/campaign'
+import { daysBetween, fmt, isoDate, parseDate, planSteps, saleDateOf, todayInKuwait } from '@/lib/plan'
 
 // Defaults from the prototype until per-org settings exist.
 const DEFAULT_BUFFER = 5
@@ -16,7 +19,10 @@ export default async function AgendaPage() {
     .order('date')
   if (error) throw new Error('تعذر تحميل المناسبات')
 
-  const { data: camps } = await supabase.from('campaigns').select('occasion_id').eq('org_id', current.orgId)
+  const { data: camps } = await supabase
+    .from('campaigns')
+    .select('id, occasion_id, title, sale_date, buffer_days, lead_days, done')
+    .eq('org_id', current.orgId)
   const hasCampaign = new Set((camps ?? []).map((c) => c.occasion_id))
   const canEdit = current.role !== 'viewer'
 
@@ -30,8 +36,24 @@ export default async function AgendaPage() {
     })
     .filter((r) => r.daysTo >= -1)
 
-  const months = new Map<string, typeof rows>()
-  for (const r of rows) {
+  // The org's own personal occasions sit in the same months, marked «خاصة».
+  const own = (camps ?? [])
+    .filter((c) => c.title !== null)
+    .map((c) => {
+      const date = parseDate(c.sale_date)
+      const st = campaignState(steps(c.sale_date, c.buffer_days, c.lead_days, true), (c.done ?? {}) as Done, today)
+      return { c, date, st, daysTo: daysBetween(today, date) }
+    })
+    .filter((r) => r.daysTo >= -1)
+
+  type Row = ({ t: 'occ' } & (typeof rows)[number]) | ({ t: 'own' } & (typeof own)[number])
+  const all: Row[] = [
+    ...rows.map((r) => ({ t: 'occ' as const, ...r })),
+    ...own.map((r) => ({ t: 'own' as const, ...r })),
+  ].sort((a, b) => a.date.getTime() - b.date.getTime())
+
+  const months = new Map<string, Row[]>()
+  for (const r of all) {
     const key = fmt(r.date, { month: 'long', year: 'numeric' })
     months.set(key, [...(months.get(key) ?? []), r])
   }
@@ -41,6 +63,7 @@ export default async function AgendaPage() {
       <AppHeader orgs={orgs} current={current} active="agenda" />
       <main>
         <div className="wrap">
+          {canEdit && <PersonalOccasionForm minDate={isoDate(today)} />}
           {months.size === 0 && <p className="empty">لا توجد مناسبات قادمة.</p>}
           {[...months].map(([month, list]) => (
             <section className="month" key={month}>
@@ -48,7 +71,31 @@ export default async function AgendaPage() {
                 {month}
                 <span>{list.length} مناسبة</span>
               </h2>
-              {list.map(({ o, date, sale, quote, daysTo, quoteLeft }) => (
+              {list.map((r) => {
+                if (r.t === 'own') {
+                  const { c, date, st, daysTo } = r
+                  return (
+                    <div className="arow has-btn" key={c.id}>
+                      <div className="day n">
+                        <b>{date.getUTCDate()}</b>
+                        <small>{fmt(date, { weekday: 'short' })}</small>
+                      </div>
+                      <div className="what">
+                        <b>
+                          <bdi>{c.title}</bdi>
+                        </b>
+                        <span className="tag">خاصة</span>
+                        <p className="n">{daysTo <= 0 ? 'اليوم' : `بعد ${daysTo} يوم`}</p>
+                        <p className={st.bad ? 'late' : undefined}>{st.t}</p>
+                      </div>
+                      <Link className="btn" href={`/campaigns/${c.id}`}>
+                        فتح
+                      </Link>
+                    </div>
+                  )
+                }
+                const { o, date, sale, quote, daysTo, quoteLeft } = r
+                return (
                 <div className={`arow${canEdit ? ' has-btn' : ''}`} key={o.id}>
                   <div className="day n">
                     <b>{date.getUTCDate()}</b>
@@ -77,7 +124,8 @@ export default async function AgendaPage() {
                     </form>
                   )}
                 </div>
-              ))}
+                )
+              })}
             </section>
           ))}
           <p className="legend">

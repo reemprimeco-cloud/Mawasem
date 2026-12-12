@@ -6,7 +6,7 @@ import { SUPABASE_KEY, SUPABASE_URL } from '@/lib/env'
 // Pages reachable without a session.
 const PUBLIC_PATHS = [/^\/login\/?$/]
 
-function buildCsp(nonce: string, dev: boolean) {
+function buildCsp(nonce: string, dev: boolean, https: boolean) {
   const wss = SUPABASE_URL.replace(/^https:/, 'wss:')
   return [
     "default-src 'self'",
@@ -22,13 +22,15 @@ function buildCsp(nonce: string, dev: boolean) {
     "base-uri 'self'",
     "form-action 'self'",
     "frame-ancestors 'none'",
-    ...(dev ? [] : ['upgrade-insecure-requests']),
+    // Only on https: Safari would otherwise upgrade http://localhost assets and load nothing.
+    ...(https ? ['upgrade-insecure-requests'] : []),
   ].join('; ')
 }
 
 export async function proxy(request: NextRequest) {
   const nonce = Buffer.from(crypto.randomUUID()).toString('base64')
-  const csp = buildCsp(nonce, process.env.NODE_ENV === 'development')
+  const https = (request.headers.get('x-forwarded-proto') ?? request.nextUrl.protocol.replace(':', '')) === 'https'
+  const csp = buildCsp(nonce, process.env.NODE_ENV === 'development', https)
 
   // Rebuilt whenever Supabase refreshes cookies, so the page sees the new session.
   const forward = () => {
@@ -76,7 +78,7 @@ export async function proxy(request: NextRequest) {
 export const config = {
   matcher: [
     {
-      source: '/((?!_next/static|_next/image|icons/|manifest.webmanifest|sw.js|favicon.ico|robots.txt).*)',
+      source: '/((?!_next/static|_next/image|icons/|logo/|site.webmanifest|sw.js|favicon.ico|robots.txt).*)',
       missing: [
         { type: 'header', key: 'next-router-prefetch' },
         { type: 'header', key: 'purpose', value: 'prefetch' },

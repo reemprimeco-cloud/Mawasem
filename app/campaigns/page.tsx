@@ -8,14 +8,14 @@ export default async function CampaignsPage() {
   const { supabase, orgs, current } = await requireOrg()
   const { data, error } = await supabase
     .from('campaigns')
-    .select('id, sale_date, buffer_days, lead_days, supplier_name, done, occasions(name_ar), campaign_items(count)')
+    .select('id, title, sale_date, buffer_days, lead_days, done, occasions(name_ar), campaign_items(count), campaign_suppliers(name, position)')
     .eq('org_id', current.orgId)
     .order('sale_date')
   if (error) throw new Error('تعذر تحميل الحملات')
 
   const today = todayInKuwait()
   const rows = (data ?? []).map((c) => {
-    const st = campaignState(steps(c.sale_date, c.buffer_days, c.lead_days), (c.done ?? {}) as Done, today)
+    const st = campaignState(steps(c.sale_date, c.buffer_days, c.lead_days, c.title !== null), (c.done ?? {}) as Done, today)
     const count = (c.campaign_items as unknown as { count: number }[])[0]?.count ?? 0
     return { c, st, count, sale: parseDate(c.sale_date) }
   })
@@ -26,7 +26,7 @@ export default async function CampaignsPage() {
       <main>
         <div className="wrap">
           {rows.length === 0 ? (
-            <div className="empty">ما عندك حملات. افتح الأجندة واضغط «جهّز» على أي مناسبة.</div>
+            <div className="empty">ما عندك حملات. افتح الأجندة واضغط «جهّز» على أي مناسبة، أو أنشئ مناسبتك الخاصة.</div>
           ) : (
             <section className="sec">
               <h3>
@@ -39,9 +39,10 @@ export default async function CampaignsPage() {
                     <small>{fmt(sale, { month: 'short' })}</small>
                   </div>
                   <div className="what">
-                    <b>{c.occasions?.name_ar ?? 'مناسبة'}</b>
+                    <b>{c.title ? <bdi>{c.title}</bdi> : (c.occasions?.name_ar ?? 'مناسبة')}</b>
+                    {c.title && <span className="tag">خاصة</span>}
                     <p>
-                      {count} منتج · {c.supplier_name || 'بدون مورد'}
+                      {count} منتج · <bdi>{supplierNames(c.campaign_suppliers) || 'بدون مورد'}</bdi>
                     </p>
                     <p className={st.bad ? 'late' : undefined}>{st.t}</p>
                   </div>
@@ -56,4 +57,12 @@ export default async function CampaignsPage() {
       </main>
     </>
   )
+}
+
+function supplierNames(list: { name: string; position: number }[] | null): string {
+  return (list ?? [])
+    .slice()
+    .sort((a, b) => a.position - b.position)
+    .map((s) => s.name)
+    .join('، ')
 }

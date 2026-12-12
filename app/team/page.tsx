@@ -37,7 +37,7 @@ export default async function TeamPage() {
         <div className="wrap">
           <h2 className="ctitle">الفريق</h2>
           <p className="lead">
-            {current.name} · صلاحيتك: {ROLE_LABEL[current.role]}
+            <bdi>{current.name}</bdi> · صلاحيتك: {ROLE_LABEL[current.role]}
           </p>
 
           {isOwner && (

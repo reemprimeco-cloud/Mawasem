@@ -34,7 +34,7 @@ export function CreateOrgForm() {
     <form action={action}>
       <div className="field">
         <label htmlFor="org-name">اسم الجهة أو الشركة</label>
-        <input id="org-name" name="name" required maxLength={120} autoComplete="organization" />
+        <input id="org-name" name="name" required maxLength={120} autoComplete="organization" dir="auto" />
       </div>
       <Status state={state} />
       <div className="bar">
@@ -73,7 +73,7 @@ export function RenameOrgForm({ name }: { name: string }) {
       <div className="inline">
         <div>
           <label htmlFor="rename">اسم الجهة</label>
-          <input id="rename" name="name" defaultValue={name} required maxLength={120} />
+          <input id="rename" name="name" defaultValue={name} required maxLength={120} dir="auto" />
         </div>
         <Submit pending="…" className="btn">
           حفظ

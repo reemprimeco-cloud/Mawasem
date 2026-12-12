@@ -12,18 +12,23 @@
   --b-sand: light-dark(#b8925a, #d2ad78);
   --b-plum: light-dark(#7a5a72, #b393ad);
   --b-stone: light-dark(#8a8f96, #9ea3aa);
+  accent-color: var(--b-blue);
+  caret-color: var(--ink);
+  scrollbar-color: var(--rule) transparent;
 }
+::selection { background: color-mix(in srgb, var(--b-sand) 32%, transparent); color: var(--ink); }
+::placeholder { color: var(--mute); opacity: .75; }
 * { box-sizing: border-box; min-width: 0; }
 body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font: 16px/1.6 var(--font-plex), system-ui, sans-serif;
+  font: 16px/1.6 var(--font-mada), system-ui, sans-serif;
   overflow-x: clip;
 }
 button, input, select, textarea { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-a { color: inherit; }
+a { color: inherit; text-underline-offset: 3px; }
 .wrap { max-width: 760px; margin: 0 auto; padding: 0 18px; }
 .n { font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: reduce) {
@@ -33,8 +38,10 @@ a { color: inherit; }
 /* Header */
 .hdr { border-bottom: 3px double var(--ink); padding: 22px 0 10px; }
 .top { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-.hdr h1 { font-size: 40px; line-height: 1.05; margin: 0; font-weight: 700; }
-.hdr h1 a { text-decoration: none; }
+.hdr h1 { margin: 0; line-height: 0; }
+.hdr h1 a { display: inline-block; text-decoration: none; }
+.logo { display: block; height: 40px; width: auto; }
+@media (max-width: 420px) { .logo { height: 34px; } }
 .yr { color: var(--mute); font-size: 14px; }
 .nav { display: flex; margin-top: 16px; border: 1px solid var(--ink); }
 .nav a, .nav button {
@@ -135,15 +142,30 @@ input[dir='ltr'] { text-align: left; }
 .check input { width: 20px; height: 20px; margin: 0; accent-color: var(--b-blue); }
 
 /* Campaign view (ported from legacy) */
-textarea{border:1px solid var(--rule);padding:12px;line-height:1.8;min-height:220px;resize:vertical;background:repeating-linear-gradient(var(--bg) 0 28.4px,var(--rule) 28.4px 28.8px)}
+textarea{border:1px solid var(--rule);padding:12px;line-height:1.8;min-height:240px;resize:vertical;background:var(--bg) repeating-linear-gradient(transparent 0 calc(1.8em - 1px),color-mix(in srgb,var(--rule) 70%,transparent) calc(1.8em - 1px) 1.8em) 0 12px/100% 1.8em local}
 .seg{display:flex;border:1px solid var(--ink);margin-top:6px}
 .seg button{flex:1;border:0;border-inline-start:1px solid var(--ink);background:none;min-height:44px;cursor:pointer}
 .seg button:first-child{border-inline-start:0}
 .seg button[aria-pressed=true]{background:var(--b-sage);color:var(--bg);font-weight:600}
-.prow{display:grid;grid-template-columns:minmax(0,2fr) 80px 90px minmax(0,2fr) 44px;gap:8px;align-items:end;padding:6px 0;border-bottom:1px solid var(--rule)}
+.prow{display:grid;grid-template-columns:minmax(0,2fr) 80px 90px minmax(0,1fr) 44px;grid-template-areas:"n q u c x" "s s s v v";gap:4px 10px;align-items:end;padding:6px 0 16px}
+.prow+.prow{border-top:1px dashed var(--rule);padding-top:10px}
+@media(min-width:561px){.prow+.prow label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+.prow.one{grid-template-areas:"n q u c x" "s s s s s"}
+.prow .pn{grid-area:n}.prow .pq{grid-area:q}.prow .pu{grid-area:u}.prow .pc{grid-area:c}.prow .ps{grid-area:s}.prow .pv{grid-area:v}.prow .x{grid-area:x}
+.prow select,.srow select{border-bottom-color:var(--rule)}
 .prow input{border-bottom-color:var(--rule)}
-.x{background:none;border:0;min-height:44px;cursor:pointer;color:var(--mute);font-size:20px}
-@media(max-width:560px){.prow{grid-template-columns:minmax(0,1fr) 80px 44px}.prow .pu,.prow .ps{grid-column:span 1}.prow .ps{grid-column:1/3}}
+.x{background:none;border:0;min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:var(--mute)}
+.x:hover{color:var(--red)}
+.btn svg{margin-inline-end:6px}
+@media(max-width:560px){.prow{grid-template-columns:72px 76px minmax(0,1fr) 44px;grid-template-areas:"n n n x" "q u c c" "v v v v" "s s s s"}.prow.one{grid-template-areas:"n n n x" "q u c c" "s s s s"}}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px;gap:8px;align-items:end;padding:6px 0;border-bottom:1px solid var(--rule)}
+.srow input{border-bottom-color:var(--rule)}
+.hints{list-style:none;margin:8px 0 12px;padding:0}
+.hint{border:1px solid color-mix(in srgb,var(--b-sand) 45%,var(--rule));padding:10px 12px 12px;margin:0 0 8px;background:var(--soft)}
+.hint p{margin:0 0 10px;font-weight:600}
+.hint div{display:flex;flex-wrap:wrap;gap:8px}
+.msg+.msg{margin-top:20px;padding-top:16px;border-top:1px dashed var(--rule)}
+.msg h4{margin:0 0 6px;font-size:15px}
 .steps{list-style:none;margin:8px 0 0;padding:0}
 .step{display:grid;grid-template-columns:28px 92px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--rule);align-items:start}
 .step input{width:22px;height:22px;min-height:0;margin:3px 0 0;accent-color:currentColor}
@@ -153,11 +175,15 @@ textarea{border:1px solid var(--rule);padding:12px;line-height:1.8;min-height:22
 .step p{margin:2px 0 0;font-size:13px;color:var(--mute)}
 .step.done b{text-decoration:line-through;color:var(--mute)}
 .back{background:none;border:0;padding:12px 0 0;cursor:pointer;color:var(--mute);min-height:44px}
-.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
-.toast.on{opacity:1}
-a.back { display: inline-flex; align-items: center; text-decoration: none; }
+a.back { display: inline-flex; align-items: center; gap: 4px; text-decoration: none; }
+a.back:hover { color: var(--ink); }
 .saving { font-size: 13px; color: var(--mute); min-height: 20px; margin-top: 6px; }
 .saving.bad { color: var(--red); }
 .arow.has-btn { grid-template-columns: 64px minmax(0, 1fr) auto; }
 .arow form { margin: 0; }
 .label { display: block; font-size: 13px; color: var(--mute); }
+
+/* Personal occasion form (agenda) */
+.own .note{margin:4px 0 10px}
+.own-form{display:grid;grid-template-columns:minmax(0,1fr) 180px auto;gap:10px 14px;align-items:end}
+@media(max-width:560px){.own-form{grid-template-columns:minmax(0,1fr)}.own-form .btn{width:100%}}

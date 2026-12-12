@@ -1,3 +1,4 @@
+import Logo from '@/components/logo'
 import type { Metadata } from 'next'
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
@@ -22,7 +23,9 @@ export default async function LoginPage({
     <>
       <header className="hdr">
         <div className="wrap top">
-          <h1>مواسم</h1>
+          <h1>
+            <Logo />
+          </h1>
           <span className="yr">أجندة المواسم والمناسبات</span>
         </div>
       </header>
