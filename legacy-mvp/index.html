@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مواسم</title>
+<meta name="claude:search" content="أجندة مواسم ومناسبات الكويت والعالم لأصحاب الشركات. تختار مناسبة فيحسب جدول التجهيز بالعكس من يوم البيع: التصميم وطلب عرض السعر والاعتماد والتسليم قبل المناسبة. تضيف المنتجات والكميات وتنسخ رسالة طلب عرض سعر جاهزة لواتساب. تصميم أبيض وأسود بسيط مثل أجندة ورقية رسمية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#17191c);--ink:light-dark(#1f2a36,#e6e3dc);--mute:light-dark(#6e7681,#9a9b9d);--rule:light-dark(#dcd8cf,#2c2f33);--soft:light-dark(#f3f1ec,#1e2125);--red:light-dark(#9b3d2e,#d08a7a);--b-blue:light-dark(#3f5f7a,#7fa3c0);--b-sage:light-dark(#6f8a72,#8fae94);--b-sand:light-dark(#b8925a,#d2ad78);--b-plum:light-dark(#7a5a72,#b393ad);--b-stone:light-dark(#8a8f96,#9ea3aa)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+.n{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{border-bottom:3px double var(--ink);padding:22px 0 10px}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-size:40px;line-height:1.05;margin:0;font-weight:700;letter-spacing:0}
+.yr{color:var(--mute);font-size:14px}
+nav{display:flex;gap:0;margin-top:16px;border:1px solid var(--ink)}
+nav button{flex:1;background:none;border:0;border-inline-start:1px solid var(--ink);padding:10px 6px;min-height:44px;cursor:pointer;font-weight:600}
+nav button:first-child{border-inline-start:0}
+nav button[aria-pressed=true]{background:var(--b-blue);color:var(--bg)}
+</style>
+<header><div class="wrap">
+  <div class="top"><h1>مواسم</h1><span class="yr" id="today"></span></div>
+  <nav>
+    <button id="t-agenda" aria-pressed="true">الأجندة</button>
+    <button id="t-camps" aria-pressed="false">حملاتي</button>
+    <button id="t-set" aria-pressed="false">الإعدادات</button>
+  </nav>
+</div></header>
+
+<style>
+main{padding:8px 0 60px}
+.month{margin-top:26px}
+.month h2{font-size:15px;font-weight:600;margin:0;padding-bottom:6px;border-bottom:1px solid var(--ink);display:flex;justify-content:space-between}
+.month h2 span{color:var(--mute);font-weight:400}
+.row{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--rule)}
+.day{text-align:center;border-inline-end:1px solid var(--rule);padding-inline-end:12px}
+.day b{display:block;font-size:30px;line-height:1;font-weight:300}
+.day small{color:var(--mute);font-size:13px}
+.what b{font-weight:600;font-size:17px}
+.what p{margin:2px 0 0;font-size:13px;color:var(--mute)}
+.late{color:var(--red)!important}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--rule);padding:0 6px;margin-inline-start:6px;color:var(--mute);vertical-align:middle}
+.btn{background:var(--bg);border:1px solid var(--b-sage);color:var(--b-sage);padding:8px 14px;min-height:44px;cursor:pointer;font-weight:600;white-space:nowrap}
+.btn.solid{background:var(--b-blue);border-color:var(--b-blue);color:var(--bg)}
+.btn.ghost{border-color:var(--b-sand);color:var(--b-sand);font-weight:400}
+.btn.plum{border-color:var(--b-plum);color:var(--b-plum)}
+.btn.stone{border-color:var(--b-stone);color:var(--b-stone)}
+.btn:hover{background:var(--soft)}
+.btn:disabled{opacity:.4;cursor:default}
+.legend{font-size:13px;color:var(--mute);margin:18px 0 0}
+</style>
+<main><div class="wrap" id="view"></div></main>
+
+<style>
+.sec{margin-top:28px}
+.sec h3{font-size:15px;font-weight:600;margin:0 0 4px;padding-bottom:6px;border-bottom:1px solid var(--ink);display:flex;justify-content:space-between;gap:10px}
+.sec h3 span{font-weight:400;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;margin-top:12px}
+@media(max-width:520px){.grid{grid-template-columns:minmax(0,1fr)}}
+label{display:block;font-size:13px;color:var(--mute)}
+input,select,textarea{width:100%;font-size:16px;background:var(--bg);border:0;border-bottom:1px solid var(--ink);padding:8px 2px;min-height:44px;border-radius:0}
+textarea{border:1px solid var(--rule);padding:12px;line-height:1.8;min-height:220px;resize:vertical;background:repeating-linear-gradient(var(--bg) 0 28.4px,var(--rule) 28.4px 28.8px)}
+.seg{display:flex;border:1px solid var(--ink);margin-top:6px}
+.seg button{flex:1;border:0;border-inline-start:1px solid var(--ink);background:none;min-height:44px;cursor:pointer}
+.seg button:first-child{border-inline-start:0}
+.seg button[aria-pressed=true]{background:var(--b-sage);color:var(--bg);font-weight:600}
+.prow{display:grid;grid-template-columns:minmax(0,2fr) 80px 90px minmax(0,2fr) 44px;gap:8px;align-items:end;padding:6px 0;border-bottom:1px solid var(--rule)}
+.prow input{border-bottom-color:var(--rule)}
+.x{background:none;border:0;min-height:44px;cursor:pointer;color:var(--mute);font-size:20px}
+@media(max-width:560px){.prow{grid-template-columns:minmax(0,1fr) 80px 44px}.prow .pu,.prow .ps{grid-column:span 1}.prow .ps{grid-column:1/3}}
+.steps{list-style:none;margin:8px 0 0;padding:0}
+.step{display:grid;grid-template-columns:28px 92px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--rule);align-items:start}
+.step input{width:22px;height:22px;min-height:0;margin:3px 0 0;accent-color:currentColor}
+.step .d{font-size:14px;font-weight:600}
+.step .d small{display:block;font-weight:400;color:var(--mute)}
+.step b{font-weight:600}
+.step p{margin:2px 0 0;font-size:13px;color:var(--mute)}
+.step.done b{text-decoration:line-through;color:var(--mute)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.bar a{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
+.note{font-size:13px;color:var(--mute);margin:8px 0 0}
+.status{font-size:14px;margin-top:10px;padding:10px 12px;border:1px solid var(--ink)}
+.status.bad{border-color:var(--red);color:var(--red)}
+.empty{padding:40px 0;text-align:center;color:var(--mute)}
+.back{background:none;border:0;padding:12px 0 0;cursor:pointer;color:var(--mute);min-height:44px}
+.ctitle{font-size:28px;line-height:1.15;margin:4px 0 0;font-weight:700}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+</style>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const OCC=[
+ {id:'ny27',n:'رأس السنة الميلادية',d:'2027-01-01',t:'عالمي',g:'هدايا',pre:7},
+ {id:'val',n:'عيد الحب',d:'2027-02-14',t:'عالمي',g:'الاثنين',pre:5},
+ {id:'ram',n:'رمضان',d:'2027-02-08',t:'ديني',g:'الاثنين',pre:10,h:1},
+ {id:'qrq',n:'القرقيعان',d:'2027-02-22',t:'كويتي',g:'هدايا',pre:7,h:1},
+ {id:'nat',n:'اليوم الوطني وعيد التحرير',d:'2027-02-25',t:'كويتي',g:'ملابس',pre:10},
+ {id:'wom',n:'يوم المرأة العالمي',d:'2027-03-08',t:'عالمي',g:'هدايا',pre:3},
+ {id:'fitr',n:'عيد الفطر',d:'2027-03-09',t:'ديني',g:'الاثنين',pre:10,h:1},
+ {id:'mom',n:'عيد الأم',d:'2027-03-21',t:'عالمي',g:'هدايا',pre:7},
+ {id:'adha',n:'عيد الأضحى',d:'2027-05-16',t:'ديني',g:'الاثنين',pre:7,h:1},
+ {id:'dad',n:'عيد الأب',d:'2027-06-20',t:'عالمي',g:'هدايا',pre:7},
+ {id:'grad',n:'موسم التخرج',d:'2027-06-01',t:'موسمي',g:'الاثنين',pre:14},
+ {id:'hny',n:'رأس السنة الهجرية',d:'2027-06-06',t:'ديني',g:'عام',pre:0,h:1},
+ {id:'maw',n:'المولد النبوي',d:'2027-08-15',t:'ديني',g:'عام',pre:0,h:1},
+ {id:'sch',n:'العودة للمدارس',d:'2027-09-12',t:'موسمي',g:'ملابس',pre:14,h:2},
+ {id:'tch',n:'يوم المعلم',d:'2027-10-05',t:'عالمي',g:'هدايا',pre:5},
+ {id:'bf',n:'الجمعة البيضاء',d:'2027-11-26',t:'تجاري',g:'الاثنين',pre:0},
+ {id:'xmas',n:'عيد الميلاد',d:'2027-12-25',t:'عالمي',g:'هدايا',pre:7},
+ {id:'cancer',n:'اليوم العالمي للسرطان',d:'2027-02-04',t:'توعوي',g:'توعوي',pre:14},
+ {id:'health',n:'اليوم العالمي للصحة',d:'2027-04-07',t:'توعوي',g:'توعوي',pre:14},
+ {id:'mh',n:'اليوم العالمي للصحة النفسية',d:'2027-10-10',t:'توعوي',g:'توعوي',pre:14},
+ {id:'bcm',n:'شهر التوعية بسرطان الثدي',d:'2027-10-01',t:'توعوي',g:'توعوي',pre:14},
+ {id:'diab',n:'اليوم العالمي لمرضى السكري',d:'2027-11-14',t:'توعوي',g:'توعوي',pre:14},
+ {id:'ny28',n:'رأس السنة الميلادية',d:'2028-01-01',t:'عالمي',g:'هدايا',pre:7}
+];
+const SAMPLE={id:'c1',occ:'nat',sale:'2027-02-15',buf:5,lead:7,sup:'مطبعة',phone:'',done:{},items:[
+ {n:'أكياس هدايا مطبوعة',q:500,u:'حبة',s:'ورق كرافت، طباعة لون واحد'},
+ {n:'ستيكر دائري',q:1000,u:'حبة',s:'٥ سم، لامع'},
+ {n:'رول أب',q:2,u:'حبة',s:'٨٥×٢٠٠ سم'}]};
+const KEY='mawasem.v1';
+let S={biz:'',lead:7,buf:5,camps:[SAMPLE],sample:true};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const wkend=d=>d.getDay()===5||d.getDay()===6;
+const back=d=>{let x=new Date(d);while(wkend(x))x=add(x,-1);return x};
+const subW=(d,n)=>{let x=back(d);while(n>0){x=add(x,-1);if(!wkend(x))n--}return x};
+const T=new Date();T.setHours(0,0,0,0);
+const diff=d=>Math.round((d-T)/864e5);
+const L='ar-KW-u-nu-latn';
+const fd=(d,o)=>d.toLocaleDateString(L,o||{weekday:'long',day:'numeric',month:'long'});
+const occ=id=>OCC.find(o=>o.id===id);
+const saleOf=o=>add(P(o.d),-o.pre);
+
+function plan(c){
+  const sale=P(c.sale);
+  const del=back(add(sale,-c.buf));
+  const order=subW(del,c.lead);
+  const quote=subW(order,2);
+  const design=subW(quote,5);
+  return [
+    {k:'design',d:design,n:'ابدأ التصميم',p:'جهّز التصاميم والمقاسات والنصوص. ٥ أيام عمل.'},
+    {k:'quote',d:quote,n:'أرسل طلب عرض السعر',p:'أرسل قائمة المنتجات والكميات للمورد.'},
+    {k:'order',d:order,n:'اعتمد العرض وادفع العربون',p:'آخر يوم لاعتماد الطلب حتى يلحق التنفيذ ('+c.lead+' أيام عمل).'},
+    {k:'deliver',d:del,n:'استلام الطلب',p:'قبل بداية البيع بـ '+c.buf+' أيام كحد أدنى، للتغليف والعرض.'},
+    {k:'sale',d:sale,n:'بداية البيع',p:'المنتجات جاهزة على الرف وفي الحسابات.'}
+  ];
+}
+function state(c){
+  const st=plan(c);const next=st.find(s=>!c.done[s.k]);
+  if(!next)return{t:'مكتملة',bad:0};
+  const n=diff(next.d);
+  if(n<0)return{t:'متأخرة: «'+next.n+'» كان موعدها قبل '+(-n)+' يوم',bad:1};
+  if(n===0)return{t:'اليوم: '+next.n,bad:0};
+  return{t:'الخطوة القادمة: '+next.n+' بعد '+n+' يوم',bad:0};
+}
+
+let view='agenda',cur=null,delArm=null;
+const V=$('#view');
+$('#today').textContent='اليوم '+fd(T,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+
+function tabs(){['agenda','camps','set'].forEach(k=>$('#t-'+k).setAttribute('aria-pressed',view===k||(view==='camp'&&k==='camps')))}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),1800)}
+
+function agenda(){
+  const list=OCC.map(o=>({o,sale:saleOf(o)})).filter(x=>diff(P(x.o.d))>=-1).sort((a,b)=>P(a.o.d)-P(b.o.d));
+  const months={};
+  list.forEach(x=>{const k=fd(P(x.o.d),{month:'long',year:'numeric'});(months[k]=months[k]||[]).push(x)});
+  return Object.entries(months).map(([m,xs])=>`<section class="month"><h2>${esc(m)}<span>${xs.length} مناسبة</span></h2>${xs.map(({o,sale})=>{
+    const q=subW(subW(back(add(sale,-S.buf)),S.lead),2);const left=diff(q);const d=P(o.d);
+    const has=S.camps.some(c=>c.occ===o.id);
+    return `<div class="row"><div class="day n"><b>${d.getDate()}</b><small>${esc(fd(d,{weekday:'short'}))}</small></div>
+    <div class="what"><b>${esc(o.n)}</b><span class="tag">${o.t}</span>${o.g?'<span class="tag">'+o.g+'</span>':''}${o.h?'<span class="tag">تقريبي</span>':''}
+    <p class="n">بعد ${diff(d)} يوم · البيع يبدأ ${esc(fd(sale,{day:'numeric',month:'long'}))}</p>
+    <p class="n ${left<0?'late':''}">${left<0?'فات موعد طلب عرض السعر بـ '+(-left)+' يوم':'اطلب عرض السعر قبل '+esc(fd(q,{day:'numeric',month:'long'}))+' · باقي '+left+' يوم'}</p></div>
+    <button class="btn ${has?'ghost':''}" data-new="${o.id}">${has?'حملة جديدة':'جهّز'}</button></div>`}).join('')}</section>`).join('')+
+  `<p class="legend">«تقريبي»: المناسبات الهجرية حسب الحسابات الفلكية، وتتأكد برؤية الهلال. العودة للمدارس تاريخ متوقع. أيام العمل من الأحد إلى الخميس.</p>`;
+}
+
+function camps(){
+  if(!S.camps.length)return `<div class="empty">ما عندك حملات. افتح الأجندة واضغط «جهّز» على أي مناسبة.</div>`;
+  return `<section class="sec"><h3>حملاتي<span>${S.camps.length}</span></h3>${S.camps.map(c=>{const o=occ(c.occ);const s=state(c);const sale=P(c.sale);
+    return `<div class="row"><div class="day n"><b>${sale.getDate()}</b><small>${esc(fd(sale,{month:'short'}))}</small></div>
+    <div class="what"><b>${esc(o?o.n:'مناسبة')}</b><p>${c.items.length} منتج · ${esc(c.sup||'بدون مورد')}</p><p class="${s.bad?'late':''}">${esc(s.t)}</p></div>
+    <button class="btn" data-open="${c.id}">فتح</button></div>`}).join('')}</section>
+    ${S.sample?'<p class="legend">حملة اليوم الوطني مثال للتجربة، تقدر تعدلها أو تحذفها.</p>':''}`;
+}
+
+function msg(c){
+  const o=occ(c.occ);const del=plan(c)[3].d;
+  const lines=c.items.filter(i=>i.n).map((i,k)=>`${k+1}) ${i.n} — الكمية: ${i.q||'؟'} ${i.u||''}${i.s?' — '+i.s:''}`);
+  return `السلام عليكم${c.sup?' '+c.sup:''}،
+نرجو تزويدنا بعرض سعر للطلب التالي لمناسبة ${o?o.n:''}:
+
+${lines.join('\n')||'(أضف المنتجات)'}
+
+موعد التسليم المطلوب: ${fd(del,{weekday:'long',day:'numeric',month:'long',year:'numeric'})} كحد أقصى.
+نرجو توضيح السعر بالدينار الكويتي ومدة التنفيذ وطريقة الدفع.
+${S.biz?'\n'+S.biz:''}
+وشكراً`;
+}
+function wa(c){
+  let p=String(c.phone||'').replace(/\D/g,'');
+  if(p.length===8)p='965'+p;
+  return 'https://wa.me/'+p+'?text='+encodeURIComponent(msg(c));
+}
+
+function camp(){
+  const c=S.camps.find(x=>x.id===cur);if(!c){view='camps';return render()}
+  const o=occ(c.occ);const st=plan(c);const s=state(c);
+  return `<button class="back" data-go="camps">→ حملاتي</button>
+  <h2 class="ctitle">${esc(o?o.n:'حملة')}</h2>
+  <div class="status ${s.bad?'bad':''}" id="st">${esc(s.t)}</div>
+
+  <section class="sec"><h3>التفاصيل</h3><div class="grid">
+    <div><label for="f-occ">المناسبة</label><select id="f-occ">${OCC.map(x=>`<option value="${x.id}" ${x.id===c.occ?'selected':''}>${esc(x.n)} — ${esc(fd(P(x.d),{day:'numeric',month:'short',year:'numeric'}))}</option>`).join('')}</select></div>
+    <div><label for="f-sale">بداية البيع</label><input type="date" id="f-sale" value="${c.sale}"></div>
+    <div><label>التسليم قبل البيع بـ</label><div class="seg" id="f-buf">${[3,4,5].map(n=>`<button data-buf="${n}" aria-pressed="${c.buf===n}">${n} أيام</button>`).join('')}</div></div>
+    <div><label for="f-lead">مدة التنفيذ عند المورد (أيام عمل)</label><input type="number" inputmode="numeric" min="1" max="60" id="f-lead" value="${c.lead}"></div>
+    <div><label for="f-sup">المورد / المطبعة</label><input id="f-sup" value="${esc(c.sup)}" placeholder="اسم المورد"></div>
+    <div><label for="f-ph">واتساب المورد</label><input id="f-ph" type="tel" inputmode="tel" dir="ltr" value="${esc(c.phone)}" placeholder="+965 ..."></div>  </div></section>
+
+  <section class="sec"><h3>الجدول بالعكس<span>${esc(fd(st[0].d,{day:'numeric',month:'short'}))} ← ${esc(fd(st[4].d,{day:'numeric',month:'short'}))}</span></h3>
+  <ol class="steps">${st.map(x=>{const n=diff(x.d);const late=n<0&&!c.done[x.k];
+    return `<li class="step ${c.done[x.k]?'done':''}"><input type="checkbox" data-done="${x.k}" ${c.done[x.k]?'checked':''} aria-label="${esc(x.n)}">
+    <div class="d n ${late?'late':''}">${esc(fd(x.d,{day:'numeric',month:'short'}))}<small>${esc(fd(x.d,{weekday:'long'}))}</small></div>
+    <div><b>${esc(x.n)}</b><p class="n ${late?'late':''}">${c.done[x.k]?'تم':n<0?'متأخر '+(-n)+' يوم':n===0?'اليوم':'بعد '+n+' يوم'} · ${esc(x.p)}</p></div></li>`}).join('')}</ol></section>
+
+  <section class="sec"><h3>المنتجات والكميات<span id="pc">${c.items.length}</span></h3>
+  <div id="items">${c.items.map((i,k)=>`<div class="prow">
+    <div><label for="i-n-${k}">المنتج</label><input id="i-n-${k}" data-i="${k}" data-f="n" value="${esc(i.n)}" placeholder="مثلاً: علب هدايا"></div>
+    <div><label for="i-q-${k}">الكمية</label><input id="i-q-${k}" data-i="${k}" data-f="q" inputmode="numeric" value="${esc(i.q)}"></div>
+    <div class="pu"><label for="i-u-${k}">الوحدة</label><input id="i-u-${k}" data-i="${k}" data-f="u" value="${esc(i.u)}"></div>
+    <div class="ps"><label for="i-s-${k}">المواصفات</label><input id="i-s-${k}" data-i="${k}" data-f="s" value="${esc(i.s)}" placeholder="مقاس، خامة، ألوان"></div>
+    <button class="x" data-rm="${k}" aria-label="حذف">×</button></div>`).join('')}</div>
+  <div class="bar"><button class="btn" data-add>+ منتج</button></div></section>
+
+  <section class="sec"><h3>رسالة طلب عرض السعر</h3>
+  <textarea id="msg" aria-label="نص الرسالة">${esc(msg(c))}</textarea>
+  <div class="bar"><button class="btn solid" data-copy>نسخ الرسالة</button><a class="btn" id="wa" href="${esc(wa(c))}" target="_blank" rel="noopener">فتح في واتساب</a></div>
+  <p class="note">تقدر تعدل النص قبل النسخ. الرسالة تتحدث تلقائياً لما تغير المنتجات أو التواريخ.</p></section>
+
+  <section class="sec"><h3>الحملة</h3><div class="bar"><button class="btn plum" data-del>${delArm===c.id?'اضغط مرة ثانية للتأكيد':'حذف الحملة'}</button></div></section>`;
+}
+
+function settings(){
+  return `<section class="sec"><h3>الإعدادات</h3><div class="grid">
+  <div><label for="s-biz">اسم الشركة (يظهر في توقيع الرسالة)</label><input id="s-biz" value="${esc(S.biz)}" placeholder="اسم شركتك"></div>
+  <div><label for="s-lead">مدة التنفيذ الافتراضية (أيام عمل)</label><input id="s-lead" type="number" min="1" max="60" inputmode="numeric" value="${S.lead}"></div>
+  <div><label>التسليم الافتراضي قبل البيع</label><div class="seg">${[3,4,5].map(n=>`<button data-sbuf="${n}" aria-pressed="${S.buf===n}">${n} أيام</button>`).join('')}</div></div>
+  </div><p class="note">البيانات محفوظة في هذا المتصفح فقط. هذي نسخة تجريبية بدون حسابات.</p></section>
+  <section class="sec"><h3>نسخ الحملات (تصدير واستيراد)</h3>
+  <p class="note">الحملات محفوظة في هذا الجهاز. لنقلها لجهاز ثاني انسخي النص من هنا، والصقيه في الجهاز الثاني واضغطي «استيراد». المزامنة التلقائية تحتاج حساب، وهذا ما ينفع في هذي النسخة.</p>
+  <label for="exp" style="margin-top:12px">نسخة الحملات</label>
+  <textarea id="exp" readonly style="min-height:90px;direction:ltr;font-size:12px">${esc(JSON.stringify(S))}</textarea>
+  <div class="bar"><button class="btn solid" data-copyexp>نسخ النسخة</button></div>
+  <label for="imp" style="margin-top:14px">استيراد من نسخة</label>
+  <textarea id="imp" placeholder="الصقي النسخة هنا" style="min-height:90px;direction:ltr;font-size:12px"></textarea>
+  <div class="bar"><button class="btn stone" data-import>استيراد وتبديل الحملات الحالية</button></div>
+  </section>`;
+}
+
+function render(){
+  tabs();
+  V.innerHTML=view==='agenda'?agenda():view==='camps'?camps():view==='set'?settings():camp();
+}
+function refreshCamp(c){
+  // update derived parts without losing focus
+  const s=state(c);const st=$('#st');if(st){st.textContent=s.t;st.className='status '+(s.bad?'bad':'')}
+  const m=$('#msg');if(m)m.value=msg(c);const w=$('#wa');if(w)w.href=wa(c);}
+
+['agenda','camps','set'].forEach(k=>$('#t-'+k).addEventListener('click',()=>{view=k;delArm=null;render();scrollTo(0,0)}));
+
+V.addEventListener('click',e=>{
+  const b=e.target.closest('button,input[type=checkbox]');if(!b)return;
+  const c=S.camps.find(x=>x.id===cur);
+  if(b.dataset.new){const o=occ(b.dataset.new);const id='c'+Date.now();
+    S.camps.unshift({id,occ:o.id,sale:iso(saleOf(o)),buf:S.buf,lead:S.lead,sup:'',phone:'',done:{},items:[{n:'',q:'',u:'حبة',s:''}]});
+    save();cur=id;view='camp';render();scrollTo(0,0);return}
+  if(b.dataset.open){cur=b.dataset.open;view='camp';delArm=null;render();scrollTo(0,0);return}
+  if(b.dataset.go){view=b.dataset.go;render();return}
+  if(b.dataset.sbuf){S.buf=+b.dataset.sbuf;save();render();return}
+  if(b.hasAttribute('data-copyexp')){const t=JSON.stringify(S);
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('تم نسخ النسخة')).catch(()=>{$('#exp').select();toast('حدد النص وانسخه يدوياً')});return}
+  if(b.hasAttribute('data-import')){const t=$('#imp').value.trim();
+    try{const d=JSON.parse(t);if(!d||!Array.isArray(d.camps))throw 0;S=Object.assign({biz:'',lead:7,buf:5},d);S.sample=false;save();view='agenda';cur=null;render();toast('تم الاستيراد')}catch(e){toast('النص غير صالح')}return}
+  if(!c)return;
+  if(b.dataset.buf){c.buf=+b.dataset.buf;save();render();return}
+  if(b.dataset.done){c.done[b.dataset.done]=b.checked;save();render();return}
+  if(b.dataset.rm!==undefined){c.items.splice(+b.dataset.rm,1);save();render();return}
+  if(b.hasAttribute('data-add')){c.items.push({n:'',q:'',u:'حبة',s:''});save();render();const k=c.items.length-1;const f=$('#i-n-'+k);f&&f.focus();return}
+  if(b.hasAttribute('data-copy')){const t=$('#msg').value;
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('تم النسخ')).catch(()=>{$('#msg').select();toast('حدد النص وانسخه يدوياً')});return}
+  if(b.hasAttribute('data-del')){if(delArm===c.id){S.camps=S.camps.filter(x=>x.id!==c.id);if(c.id==='c1')S.sample=false;save();delArm=null;view='camps';render();toast('تم الحذف')}else{delArm=c.id;render()}return}
+});
+
+V.addEventListener('input',e=>{
+  const t=e.target;const c=S.camps.find(x=>x.id===cur);
+  if(t.id==='s-biz'){S.biz=t.value;save();return}
+  if(t.id==='s-lead'){const n=parseInt(t.value);if(n>0){S.lead=n;save()}return}
+  if(!c||t.id==='msg')return;
+  if(t.dataset.i!==undefined){c.items[+t.dataset.i][t.dataset.f]=t.value;save();refreshCamp(c);return}
+  if(t.id==='f-sup'){c.sup=t.value}
+  else if(t.id==='f-ph'){c.phone=t.value}  else return;
+  save();refreshCamp(c);
+});
+V.addEventListener('change',e=>{
+  const t=e.target;const c=S.camps.find(x=>x.id===cur);if(!c)return;
+  if(t.id==='f-occ'){c.occ=t.value;c.sale=iso(saleOf(occ(t.value)));save();render()}
+  if(t.id==='f-sale'&&t.value){c.sale=t.value;save();render()}
+  if(t.id==='f-lead'){const n=parseInt(t.value);if(n>0){c.lead=n;save();render()}}
+});
+
+render();
+}
+</script>
+</body>
+</html>
