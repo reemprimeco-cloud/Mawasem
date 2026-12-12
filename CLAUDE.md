@@ -28,6 +28,7 @@ Owner: Reem (Reemora). Reply to her in Arabic (Gulf/Kuwaiti, clear MSA for UI co
 - Push confirmed on a real iPhone (2026-12-12): admin test notification arrived from the deployed site.
 - Speed (2026-12-12): Vercel functions pinned to `bom1` (Mumbai) in `vercel.json`, next to Supabase ap-south-1 (was iad1: every DB call crossed the world). Nav tabs use `components/nav-link.tsx` (`useLinkStatus`): tapped tab turns active at once + thin sand progress line; hover/press tint on tabs.
 - OTP autofill (2026-12-12): code input has `autocomplete=one-time-code`; when the code arrives at once (keyboard suggestion or paste) the form signs in without tapping «دخول». The "Magic link or OTP" template has an English line `Your Mawasem code: {{ .Token }}` under the title (helps iOS Mail detect the code); confirmed working on Reem's iPhone.
+- Pull to refresh (2026-12-12): `PullToRefresh` in `components/pwa.tsx`, standalone (Home Screen) only; brand dial indicator, release past 64px → `router.refresh()`; `overscroll-behavior-y: none` while active.
 - Not started: Google sign-in. iOS Simulator Safari showed a blank page on localhost (server returns the page fine); recheck after deploy.
 
 ## Decisions already made

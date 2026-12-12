@@ -1,6 +1,7 @@
 'use client'
 
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState, useTransition } from 'react'
+import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 import { IconClose } from '@/components/icons'
 
@@ -70,6 +71,119 @@ export function ServiceWorker() {
     navigator.serviceWorker.register('/sw.js').catch(() => {})
   }, [])
   return null
+}
+
+// ---------------------------------------------------------------- pull to refresh
+
+const PULL_MAX = 110
+const PULL_TRIGGER = 64
+
+// Home Screen apps have no browser pull-to-refresh (iOS), so the app adds one:
+// pull down from the top, the brand dial winds up, release to fetch fresh data.
+// Only in standalone mode; in a browser tab the browser's own gesture stays.
+export function PullToRefresh() {
+  const router = useRouter()
+  const [enabled, setEnabled] = useState(false)
+  const [pull, setPull] = useState(0)
+  const [spinning, setSpinning] = useState(false)
+  const [pending, startTransition] = useTransition()
+  const busy = useRef(false)
+
+  useEffect(() => {
+    if (isStandalone()) setEnabled(true)
+  }, [])
+
+  useEffect(() => {
+    if (!pending && spinning) {
+      const t = setTimeout(() => { setSpinning(false); busy.current = false }, 350)
+      return () => clearTimeout(t)
+    }
+  }, [pending, spinning])
+
+  useEffect(() => {
+    if (!enabled) return
+    document.documentElement.classList.add('ptr-on')
+    let startY: number | null = null
+    let dist = 0
+
+    const onStart = (e: TouchEvent) => {
+      const target = e.target as HTMLElement | null
+      if (busy.current || window.scrollY > 0 || e.touches.length !== 1 || target?.closest('.a2hs, input, textarea, select')) {
+        startY = null
+        return
+      }
+      startY = e.touches[0]!.clientY
+      dist = 0
+    }
+    const onMove = (e: TouchEvent) => {
+      if (startY === null) return
+      const dy = e.touches[0]!.clientY - startY
+      if (dy <= 0 || window.scrollY > 0) {
+        if (dist) { dist = 0; setPull(0) }
+        if (window.scrollY > 0) startY = null
+        return
+      }
+      // Resistance: the further you pull, the slower it follows.
+      dist = Math.min(PULL_MAX, dy * 0.55)
+      setPull(dist)
+    }
+    const onEnd = () => {
+      if (startY === null) return
+      startY = null
+      if (dist >= PULL_TRIGGER) {
+        busy.current = true
+        setSpinning(true)
+        navigator.vibrate?.(8)
+        startTransition(() => router.refresh())
+      }
+      dist = 0
+      setPull(0)
+    }
+
+    window.addEventListener('touchstart', onStart, { passive: true })
+    window.addEventListener('touchmove', onMove, { passive: true })
+    window.addEventListener('touchend', onEnd, { passive: true })
+    window.addEventListener('touchcancel', onEnd, { passive: true })
+    return () => {
+      document.documentElement.classList.remove('ptr-on')
+      window.removeEventListener('touchstart', onStart)
+      window.removeEventListener('touchmove', onMove)
+      window.removeEventListener('touchend', onEnd)
+      window.removeEventListener('touchcancel', onEnd)
+    }
+  }, [enabled, router])
+
+  if (!enabled || (!pull && !spinning)) return null
+  const shown = spinning ? PULL_TRIGGER : pull
+  const ready = pull >= PULL_TRIGGER
+  return (
+    <div
+      className={`ptr${spinning ? ' spin' : ''}${ready ? ' ready' : ''}`}
+      style={{ transform: `translate(-50%, ${shown - 44}px)`, opacity: Math.min(1, shown / 40) }}
+      role="status"
+      aria-label={spinning ? 'جاري التحديث' : ready ? 'اترك للتحديث' : 'اسحب للتحديث'}
+    >
+      <svg viewBox="0 0 120 120" width="26" height="26" aria-hidden="true">
+        <g stroke="currentColor" strokeWidth="9" strokeLinecap="round">
+          {[0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300].map((deg, i) => (
+            <line
+              key={deg}
+              x1="60" y1="24" x2="60" y2="10"
+              transform={`rotate(${deg} 60 60)`}
+              opacity={spinning || pull / PULL_TRIGGER > i / 11 ? 1 : 0.18}
+            />
+          ))}
+        </g>
+        <line
+          className="ptr-hand"
+          x1="60" y1="60" x2="60" y2="18"
+          stroke="var(--b-sand)" strokeWidth="11" strokeLinecap="round"
+          style={{ transform: spinning ? undefined : `rotate(${(pull / PULL_TRIGGER) * 330}deg)` }}
+        />
+        <circle cx="60" cy="60" r="9" fill="var(--b-blue)" />
+      </svg>
+    </div>
+  )
 }
 
 // ---------------------------------------------------------------- add to home screen

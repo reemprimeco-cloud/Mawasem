@@ -389,3 +389,20 @@ a.back:hover { color: var(--ink); }
   .adm-list li, .adm-table table { font-size: 17px; }
   .adm-bars { height: 190px; }
 }
+
+/* Pull to refresh (Home Screen app only). The page's own bounce is turned
+   off so only our dial answers the pull. */
+html.ptr-on, html.ptr-on body { overscroll-behavior-y: none; }
+.ptr {
+  position: fixed; z-index: 40; left: 50%; top: calc(env(safe-area-inset-top) + 10px);
+  width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%;
+  background: var(--bg); color: var(--ink); border: 1px solid var(--rule);
+  box-shadow: 0 6px 18px -8px color-mix(in srgb, var(--ink) 40%, transparent);
+  pointer-events: none;
+}
+.ptr.ready { border-color: var(--ink); }
+.ptr:not(.spin) { transition: opacity .1s linear; }
+.ptr-hand { transform-box: view-box; transform-origin: 60px 60px; }
+.ptr.spin .ptr-hand { animation: ptr-spin .8s linear infinite; }
+@keyframes ptr-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .ptr.spin .ptr-hand { animation-duration: 2.4s; } }

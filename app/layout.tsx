@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import localFont from 'next/font/local'
 import { connection } from 'next/server'
 import './globals.css'
-import { ServiceWorker } from '@/components/pwa'
+import { PullToRefresh, ServiceWorker } from '@/components/pwa'
 
 // Mada (SIL OFL), brand font, self-hosted: no third-party font request.
 const mada = localFont({
@@ -41,6 +41,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <body>
         {children}
         <ServiceWorker />
+        <PullToRefresh />
       </body>
     </html>
   )
