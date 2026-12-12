@@ -22,7 +22,7 @@ export async function sendTestPush(): Promise<TestState> {
   }).catch(() => null)
   if (!res?.ok) return { error: 'ما قدرنا نرسل التجربة. جرّب بعد شوي.' }
   const r = (await res.json()) as { devices: number; sent: number; failed: number; gone: number }
-  if (r.devices === 0) return { error: 'ما في أجهزة مفعّل عليها التنبيهات لحسابك. فعّلها من الأجندة أول.' }
+  if (r.devices === 0) return { error: 'ما في أجهزة مفعّل عليها التنبيهات لحسابك. فعّلها من تاب الفريق (الإعدادات) أول.' }
   const parts = [`انرسلت لـ ${r.sent} من ${r.devices} جهاز.`]
   if (r.gone) parts.push(`${r.gone} جهاز ما عاد موجود وانشال.`)
   if (r.failed) parts.push(`${r.failed} فشل.`)

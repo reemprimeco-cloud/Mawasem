@@ -2,7 +2,6 @@ import AppHeader from '@/components/app-header'
 import { requireOrg } from '@/lib/session'
 import Link from 'next/link'
 import { createCampaign } from '@/app/campaigns/actions'
-import SettingsSection from '@/components/settings-section'
 import { campaignState, steps, type Done } from '@/lib/campaign'
 import { daysBetween, fmt, parseDate, planSteps, saleDateOf, todayInKuwait } from '@/lib/plan'
 
@@ -136,7 +135,6 @@ export default async function AgendaPage() {
           ))}
           </div>
         </div>
-        <SettingsSection />
       </main>
     </>
   )

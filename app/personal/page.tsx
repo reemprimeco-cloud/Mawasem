@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import AppHeader from '@/components/app-header'
 import PersonalOccasionForm from '@/components/personal-occasion-form'
-import SettingsSection from '@/components/settings-section'
 import { campaignState, steps, type Done } from '@/lib/campaign'
 import { daysBetween, fmt, isoDate, parseDate, todayInKuwait } from '@/lib/plan'
 import { requireOrg } from '@/lib/session'
@@ -86,7 +85,6 @@ export default async function PersonalPage() {
             )}
           </div>
         </div>
-        <SettingsSection />
       </main>
     </>
   )

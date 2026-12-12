@@ -1,6 +1,5 @@
 import Link from 'next/link'
 import AppHeader from '@/components/app-header'
-import SettingsSection from '@/components/settings-section'
 import { requireOrg } from '@/lib/session'
 import { campaignState, steps, type Done } from '@/lib/campaign'
 import { fmt, parseDate, todayInKuwait } from '@/lib/plan'
@@ -57,7 +56,6 @@ export default async function CampaignsPage() {
             </section>
           )}
         </div>
-        <SettingsSection />
       </main>
     </>
   )
