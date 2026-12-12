@@ -35,7 +35,8 @@ export const loadMemberships = cache(async (): Promise<OrgMembership[]> => {
 // Current organization: the cookie choice if the user still belongs to it, else the first.
 export const requireOrg = cache(async () => {
   const { supabase, user } = await requireUser()
-  const orgs = await loadMemberships()
+  // The admin check runs alongside (cached), so the header never waits on it.
+  const [orgs] = await Promise.all([loadMemberships(), isPlatformAdmin()])
   if (orgs.length === 0) redirect('/onboarding')
   const chosen = (await cookies()).get(ORG_COOKIE)?.value
   const current = orgs.find((o) => o.orgId === chosen) ?? orgs[0]!

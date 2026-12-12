@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import NavLink from './nav-link'
 import Logo from './logo'
 import { switchOrg } from '@/app/actions'
 import SignOutButton from './sign-out-button'
@@ -51,19 +52,19 @@ export default async function AppHeader({
           <SignOutButton />
         </div>
         <nav className="nav" aria-label="القائمة">
-          <Link href="/" aria-current={active === 'agenda' ? 'page' : undefined}>
+          <NavLink href="/" active={active === 'agenda'}>
             الأجندة
-          </Link>
-          <Link href="/campaigns" aria-current={active === 'campaigns' ? 'page' : undefined}>
+          </NavLink>
+          <NavLink href="/campaigns" active={active === 'campaigns'}>
             الحملات
-          </Link>
-          <Link href="/team" aria-current={active === 'team' ? 'page' : undefined}>
+          </NavLink>
+          <NavLink href="/team" active={active === 'team'}>
             الفريق
-          </Link>
+          </NavLink>
           {admin && (
-            <Link href="/admin" aria-current={active === 'admin' ? 'page' : undefined}>
+            <NavLink href="/admin" active={active === 'admin'}>
               الإدارة
-            </Link>
+            </NavLink>
           )}
         </nav>
       </div>

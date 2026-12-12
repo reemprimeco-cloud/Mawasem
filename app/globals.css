@@ -50,7 +50,22 @@ a { color: inherit; text-underline-offset: 3px; }
   padding: 10px 6px; min-height: 44px; cursor: pointer; font-weight: 600; text-decoration: none;
 }
 .nav > :first-child { border-inline-start: 0; }
+.nav a { position: relative; -webkit-tap-highlight-color: transparent; transition: background-color .15s ease, color .15s ease; }
 .nav [aria-current='page'] { background: var(--b-blue); color: var(--bg); }
+@media (hover: hover) {
+  .nav a:not([aria-current='page']):hover { background: color-mix(in srgb, var(--b-blue) 12%, transparent); }
+}
+.nav a:not([aria-current='page']):active { background: color-mix(in srgb, var(--b-blue) 22%, transparent); transition: none; }
+/* Tapped tab takes the selection at once; the old one lets go. */
+.nav a:has(.nav-pending) { background: var(--b-blue); color: var(--bg); }
+.nav:has(.nav-pending) [aria-current='page']:not(:has(.nav-pending)) { background: none; color: inherit; }
+/* Thin progress line at the top of the screen while the page loads. */
+.nav-pending {
+  position: fixed; z-index: 30; top: 0; inset-inline: 0; height: 3px; background: var(--b-sand);
+  transform-origin: right; animation: nav-progress 1.6s cubic-bezier(.16, 1, .3, 1) .08s both;
+}
+@keyframes nav-progress { from { transform: scaleX(0); } 60% { transform: scaleX(.7); } to { transform: scaleX(.92); } }
+@media (prefers-reduced-motion: reduce) { .nav-pending { animation: none; transform: scaleX(.6); } .nav a { transition: none; } }
 .nav form { flex: 1; display: flex; border-inline-start: 1px solid var(--ink); }
 .nav form button { border: 0; }
 
