@@ -22,6 +22,11 @@ const day = (iso: string) =>
   new Date(iso.length === 10 ? `${iso}T12:00:00+03:00` : iso).toLocaleDateString('ar-KW-u-nu-latn', {
     timeZone: 'Asia/Kuwait', weekday: 'short', day: 'numeric', month: 'long',
   })
+// «7/12» (day/month) in plain digits; the Arabic locale's bidi marks scramble it to «712/».
+const weekLabel = (iso: string) => {
+  const [, m, d] = iso.split('-')
+  return `${Number(d)}/${Number(m)}`
+}
 const stamp = (iso: string) =>
   new Date(iso).toLocaleString('ar-KW-u-nu-latn', {
     timeZone: 'Asia/Kuwait', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit',
@@ -125,7 +130,7 @@ export default async function AdminPage() {
                 <li key={s.week} title={`${day(s.week)}: ${s.n}`}>
                   <span className="n">{nf.format(s.n)}</span>
                   <span className="bar-fill" style={{ height: `${Math.round((s.n / maxSign) * 100)}%` }} />
-                  <span className="w">{new Date(`${s.week}T12:00:00Z`).toLocaleDateString('ar-KW-u-nu-latn', { day: 'numeric', month: 'numeric' })}</span>
+                  <span className="w">{weekLabel(s.week)}</span>
                 </li>
               ))}
             </ol>
