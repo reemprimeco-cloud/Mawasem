@@ -4,7 +4,7 @@ import { REMEMBER_COOKIE, rememberOn, sessionOptions } from './lib/remember'
 import { SUPABASE_KEY, SUPABASE_URL } from '@/lib/env'
 
 // Pages reachable without a session.
-const PUBLIC_PATHS = [/^\/login\/?$/]
+const PUBLIC_PATHS = [/^\/login\/?$/, /^\/welcome\/?$/]
 
 function buildCsp(nonce: string, dev: boolean, https: boolean) {
   const wss = SUPABASE_URL.replace(/^https:/, 'wss:')
@@ -62,7 +62,8 @@ export async function proxy(request: NextRequest) {
 
   if (!signedIn && !PUBLIC_PATHS.some((re) => re.test(path))) {
     const url = request.nextUrl.clone()
-    url.pathname = '/login'
+    // The home page opens on the welcome screen; deep links go straight to sign-in and come back.
+    url.pathname = path === '/' ? '/welcome' : '/login'
     url.search = ''
     if (path !== '/') url.searchParams.set('next', path + request.nextUrl.search)
     const redirect = NextResponse.redirect(url)
@@ -78,7 +79,7 @@ export async function proxy(request: NextRequest) {
 export const config = {
   matcher: [
     {
-      source: '/((?!_next/static|_next/image|icons/|logo/|site.webmanifest|sw.js|favicon.ico|robots.txt).*)',
+      source: '/((?!_next/static|_next/image|icons/|logo/|site.webmanifest|sw.js|offline.html|favicon.ico|robots.txt).*)',
       missing: [
         { type: 'header', key: 'next-router-prefetch' },
         { type: 'header', key: 'purpose', value: 'prefetch' },

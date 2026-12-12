@@ -21,7 +21,7 @@ export async function signOut() {
   const { supabase } = await requireUser()
   await supabase.auth.signOut()
   ;(await cookies()).delete(ORG_COOKIE)
-  redirect('/login')
+  redirect('/welcome')
 }
 
 // ---------------------------------------------------------------- organizations

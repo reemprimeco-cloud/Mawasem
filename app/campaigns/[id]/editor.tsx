@@ -329,7 +329,8 @@ export default function CampaignEditor(props: {
   const ro = !canEdit
   const showSupplierPick = savedSuppliers.length >= 2
   return (
-    <>
+    <div className="ed">
+      <div className="ed-head">
       <Link className="back" href="/campaigns">
         <IconBack />
         حملاتي
@@ -349,6 +350,7 @@ export default function CampaignEditor(props: {
                 ? errorText
                 : ''}
       </p>
+      </div>
 
       <section className="sec">
         <h3>التفاصيل</h3>
@@ -460,7 +462,7 @@ export default function CampaignEditor(props: {
         {canEdit && !c.type && <p className="note">اختر نوع الحملة: إذا الحملة فاضية نعبي لك قائمة جاهزة تعدل عليها.</p>}
       </section>
 
-      <section className="sec">
+      <section className="sec ed-side">
         <h3>
           الجدول بالعكس
           <span>
@@ -753,6 +755,6 @@ export default function CampaignEditor(props: {
           </div>
         </section>
       )}
-    </>
+    </div>
   )
 }

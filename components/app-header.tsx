@@ -1,6 +1,8 @@
 import Link from 'next/link'
 import Logo from './logo'
-import { signOut, switchOrg } from '@/app/actions'
+import { switchOrg } from '@/app/actions'
+import SignOutButton from './sign-out-button'
+import { InstallPrompt } from './pwa'
 import type { OrgMembership } from '@/lib/session'
 import { fmt, todayInKuwait } from '@/lib/plan'
 
@@ -45,11 +47,7 @@ export default function AppHeader({
           ) : (
             <bdi>{current.name}</bdi>
           )}
-          <form action={signOut}>
-            <button className="link" type="submit">
-              تسجيل الخروج
-            </button>
-          </form>
+          <SignOutButton />
         </div>
         <nav className="nav" aria-label="القائمة">
           <Link href="/" aria-current={active === 'agenda' ? 'page' : undefined}>
@@ -63,6 +61,7 @@ export default function AppHeader({
           </Link>
         </nav>
       </div>
+      <InstallPrompt />
     </header>
   )
 }

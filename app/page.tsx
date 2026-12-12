@@ -3,6 +3,7 @@ import { requireOrg } from '@/lib/session'
 import Link from 'next/link'
 import { createCampaign } from '@/app/campaigns/actions'
 import PersonalOccasionForm from '@/components/personal-occasion-form'
+import { NotifyToggle } from '@/components/pwa'
 import { campaignState, steps, type Done } from '@/lib/campaign'
 import { daysBetween, fmt, isoDate, parseDate, planSteps, saleDateOf, todayInKuwait } from '@/lib/plan'
 
@@ -62,8 +63,16 @@ export default async function AgendaPage() {
     <>
       <AppHeader orgs={orgs} current={current} active="agenda" />
       <main>
-        <div className="wrap">
-          {canEdit && <PersonalOccasionForm minDate={isoDate(today)} />}
+        <div className="wrap agenda">
+          <aside className="agenda-side">
+            {canEdit && <PersonalOccasionForm minDate={isoDate(today)} />}
+            <NotifyToggle />
+            <p className="legend">
+              «تقريبي»: المناسبات الهجرية حسب الحسابات الفلكية، وتتأكد برؤية الهلال. العودة للمدارس تاريخ متوقع. أيام العمل
+              من الأحد إلى الخميس. المواعيد هنا محسوبة على تسليم قبل البيع بـ {DEFAULT_BUFFER} أيام وتنفيذ {DEFAULT_LEAD} أيام عمل، وتقدر تغيرها داخل كل حملة.
+            </p>
+          </aside>
+          <div className="agenda-main">
           {months.size === 0 && <p className="empty">لا توجد مناسبات قادمة.</p>}
           {[...months].map(([month, list]) => (
             <section className="month" key={month}>
@@ -128,10 +137,7 @@ export default async function AgendaPage() {
               })}
             </section>
           ))}
-          <p className="legend">
-            «تقريبي»: المناسبات الهجرية حسب الحسابات الفلكية، وتتأكد برؤية الهلال. العودة للمدارس تاريخ متوقع. أيام العمل
-            من الأحد إلى الخميس. المواعيد هنا محسوبة على تسليم قبل البيع بـ {DEFAULT_BUFFER} أيام وتنفيذ {DEFAULT_LEAD} أيام عمل، وتقدر تغيرها داخل كل حملة.
-          </p>
+          </div>
         </div>
       </main>
     </>

@@ -34,20 +34,20 @@ export default async function TeamPage() {
     <>
       <AppHeader orgs={orgs} current={current} active="team" />
       <main>
-        <div className="wrap">
+        <div className="wrap team">
           <h2 className="ctitle">الفريق</h2>
           <p className="lead">
             <bdi>{current.name}</bdi> · صلاحيتك: {ROLE_LABEL[current.role]}
           </p>
 
           {isOwner && (
-            <section className="sec">
+            <section className="sec t-org">
               <h3>الجهة</h3>
               <RenameOrgForm name={current.name} />
             </section>
           )}
 
-          <section className="sec">
+          <section className="sec t-mem">
             <h3>
               الأعضاء<span className="n">{members?.length ?? 0}</span>
             </h3>
@@ -77,7 +77,7 @@ export default async function TeamPage() {
           </section>
 
           {isOwner && (
-            <section className="sec">
+            <section className="sec t-inv">
               <h3>
                 دعوة عضو<span className="n">{invites.length} دعوة فعالة</span>
               </h3>

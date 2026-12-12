@@ -32,6 +32,7 @@ export default async function CampaignsPage() {
               <h3>
                 حملاتي<span>{rows.length}</span>
               </h3>
+              <div className="camps">
               {rows.map(({ c, st, count, sale }) => (
                 <div className="arow has-btn" key={c.id}>
                   <div className="day n">
@@ -51,6 +52,7 @@ export default async function CampaignsPage() {
                   </Link>
                 </div>
               ))}
+              </div>
             </section>
           )}
         </div>

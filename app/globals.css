@@ -187,3 +187,135 @@ a.back:hover { color: var(--ink); }
 .own .note{margin:4px 0 10px}
 .own-form{display:grid;grid-template-columns:minmax(0,1fr) 180px auto;gap:10px 14px;align-items:end}
 @media(max-width:560px){.own-form{grid-template-columns:minmax(0,1fr)}.own-form .btn{width:100%}}
+
+/* Phones and tablets: the agenda aside dissolves so the order stays form → months → legend. */
+@media (max-width: 1023px) {
+  .agenda { display: flex; flex-direction: column; }
+  .agenda-side { display: contents; }
+  .agenda-side .own, .agenda-side .notify { order: 1; }
+  .agenda-main { order: 2; }
+  .agenda-side .legend { order: 3; }
+}
+
+/* Desktop: a wider desk, larger type, two working columns. Mobile rules above stay untouched. */
+@media (min-width: 1024px) {
+  body { font-size: 18px; line-height: 1.65; }
+  .wrap { max-width: 1240px; padding: 0 40px; }
+  input, select, textarea { font-size: 18px; min-height: 48px; }
+  label, .label { font-size: 15px; }
+  .btn { font-size: 17px; padding: 10px 20px; min-height: 48px; }
+
+  /* Header: logo + date | tabs | account, one band */
+  .hdr { padding: 26px 0 16px; }
+  .hdr .wrap { display: grid; grid-template-columns: 1fr auto 1fr; grid-template-areas: "top nav acct"; align-items: center; gap: 24px; }
+  .top { grid-area: top; flex-direction: column; align-items: flex-start; gap: 6px; }
+  .logo { height: 46px; }
+  .yr { font-size: 15px; }
+  .nav { grid-area: nav; margin-top: 0; }
+  .nav a, .nav button { flex: none; padding: 10px 34px; font-size: 17px; }
+  .acct { grid-area: acct; justify-self: end; margin-top: 0; font-size: 15px; gap: 20px; }
+  .link { font-size: 15px; }
+
+  main { padding: 12px 0 96px; }
+  .sec { margin-top: 40px; }
+  .sec h2, .sec h3, .month h2 { font-size: 18px; padding-bottom: 8px; }
+  .month { margin-top: 36px; }
+  .ctitle { font-size: 40px; margin-top: 22px; }
+  .lead { font-size: 18px; }
+  .note, .legend { font-size: 15px; line-height: 1.7; }
+  .tag { font-size: 13px; padding: 1px 8px; }
+  .status { font-size: 16px; }
+  .saving { font-size: 15px; }
+
+  /* Agenda rows */
+  .arow, .arow.has-btn { grid-template-columns: 88px minmax(0, 1fr) auto; gap: 22px; padding: 18px 0; }
+  .day { padding-inline-end: 18px; }
+  .day b { font-size: 40px; }
+  .day small { font-size: 15px; }
+  .what b { font-size: 21px; }
+  .what p { font-size: 16px; margin-top: 4px; }
+  .row p { font-size: 15px; }
+
+  /* Agenda: months on the start side, «مناسبتك الخاصة» and the legend pinned beside them */
+  .agenda { display: grid; grid-template-columns: minmax(0, 1fr) 380px; column-gap: 64px; align-items: start; }
+  .agenda-main { grid-column: 1; grid-row: 1; }
+  .agenda-side { grid-column: 2; grid-row: 1; position: sticky; top: 24px; }
+  .agenda-side .legend { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--rule); }
+  .agenda-side .own { margin-top: 36px; }
+  .own-form { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .own-form .btn { width: 100%; }
+
+  /* Campaigns list: two columns of entries */
+  .camps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 56px; }
+
+  /* Campaign editor: work on the start side, reverse schedule pinned beside it */
+  .ed { display: grid; grid-template-columns: minmax(0, 1fr) 400px; column-gap: 64px; align-items: start; }
+  .ed > * { grid-column: 1; }
+  .ed > .ed-head { grid-column: 1 / -1; }
+  .ed > .ed-side { grid-column: 2; grid-row: 2 / span 6; position: sticky; top: 24px; }
+  .step { grid-template-columns: 28px 104px minmax(0, 1fr); }
+  .step .d { font-size: 16px; }
+  .step p { font-size: 15px; }
+  .msg h4 { font-size: 17px; }
+  .hint p { font-size: 17px; }
+
+  /* Team: members beside organisation + invites */
+  .team { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 64px; align-items: start; }
+  .team > .ctitle, .team > .lead { grid-column: 1 / -1; }
+  .team > .t-mem { grid-column: 1; grid-row: 3 / span 2; }
+  .team > .t-org, .team > .t-inv { grid-column: 2; }
+}
+
+/* Welcome (signed-out first screen): night-ink sheet in both themes, mark centred. */
+.welcome {
+  min-height: 100dvh; padding: max(24px, env(safe-area-inset-top)) 24px max(28px, env(safe-area-inset-bottom));
+  display: grid; grid-template-rows: 1fr auto; place-items: center;
+  background: #1f2a36; color: #e6e3dc; color-scheme: dark;
+}
+.welcome-mark { display: flex; flex-direction: column; align-items: center; gap: 28px; text-align: center; animation: welcome-in .9s cubic-bezier(.16, 1, .3, 1) both; }
+.welcome-mark img { width: min(64vw, 280px); height: auto; }
+.welcome-mark p { margin: 0; font-size: 18px; font-weight: 300; letter-spacing: .01em; color: #c9c6bf; }
+.welcome-in {
+  min-height: 44px; padding: 10px 18px; display: inline-flex; align-items: center;
+  font-size: 15px; color: #c9c6bf; text-decoration: underline; text-decoration-color: color-mix(in srgb, #c9c6bf 45%, transparent);
+  animation: welcome-in .9s .25s cubic-bezier(.16, 1, .3, 1) both;
+}
+.welcome-in:hover { color: #fbfaf7; text-decoration-color: currentColor; }
+.welcome :focus-visible { outline-color: #fbfaf7; }
+@keyframes welcome-in { from { opacity: 0; transform: translateY(8px); } }
+@media (min-width: 1024px) {
+  .welcome-mark img { width: 340px; }
+  .welcome-mark p { font-size: 21px; }
+  .welcome-in { font-size: 16px; }
+}
+
+/* Notifications tick box (agenda) */
+.notify .note { margin-top: 4px; }
+.notify-steps { margin: 10px 0 12px; padding-inline-start: 22px; font-size: 15px; }
+.notify-steps li + li { margin-top: 2px; }
+.check.off { color: var(--mute); cursor: default; }
+.check input:disabled { opacity: .5; }
+
+/* Add to home screen: a paper slip at the foot of the screen, ruled like the header */
+.a2hs {
+  position: fixed; z-index: 20; inset-inline: 10px; bottom: max(10px, env(safe-area-inset-bottom));
+  display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 14px; align-items: start;
+  padding: 18px 16px 16px; background: var(--bg); border: 1px solid var(--ink); border-top: 3px double var(--ink);
+  box-shadow: 0 10px 30px -12px color-mix(in srgb, var(--ink) 35%, transparent);
+  animation: a2hs-in .45s cubic-bezier(.16, 1, .3, 1) both;
+}
+.a2hs-icon { width: 48px; height: 48px; border-radius: 11px; }
+.a2hs-body h2 { margin: 0; font-size: 17px; font-weight: 700; padding-inline-end: 36px; }
+.a2hs-body p { margin: 4px 0 0; font-size: 14px; color: var(--mute); }
+.a2hs-steps { margin: 10px 0 0; padding-inline-start: 20px; font-size: 15px; }
+.a2hs-steps li + li { margin-top: 4px; }
+.a2hs-steps svg { vertical-align: -3px; margin-inline-start: 2px; color: var(--b-blue); }
+.a2hs .bar { margin-top: 12px; }
+.a2hs-x { position: absolute; top: 4px; inset-inline-end: 4px; }
+@keyframes a2hs-in { from { opacity: 0; transform: translateY(16px); } }
+@media (min-width: 1024px) {
+  .a2hs { inset-inline: auto 32px; width: 420px; bottom: 32px; }
+  .a2hs-body h2 { font-size: 19px; }
+  .a2hs-body p, .a2hs-steps { font-size: 16px; }
+  .notify-steps { font-size: 17px; }
+}

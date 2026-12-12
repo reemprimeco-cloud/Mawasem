@@ -1,11 +1,14 @@
 // مواسم service worker: offline shell + web push
-const CACHE = 'mawasem-shell-v2';
-const SHELL = ['/', '/site.webmanifest', '/icons/icon-192.png', '/icons/apple-touch-icon-180.png'];
+const CACHE = 'mawasem-shell-v3';
+// Only public, user-independent files. Signed-in pages are never cached, so
+// nothing private stays on a shared device after sign-out.
+const SHELL = ['/offline.html', '/site.webmanifest', '/icons/icon-192.png', '/icons/apple-touch-icon-180.png', '/logo/svg/mawasem-logo-stacked-paper.svg'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
 
+// Drops older caches, including v2 which held signed-in pages.
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys()
@@ -14,25 +17,20 @@ self.addEventListener('activate', (e) => {
   );
 });
 
-// Network first for pages, cache fallback so the app opens offline.
-// Never cache API / Supabase calls.
+// Pages: network only, offline page when there is no connection.
+// Shell files: cache first. Everything else goes straight to the network.
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
-  if (url.pathname.startsWith('/api/')) return;
-  e.respondWith(
-    fetch(req)
-      .then((res) => {
-        if (res.ok && (req.mode === 'navigate' || SHELL.includes(url.pathname))) {
-          const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put(req, copy));
-        }
-        return res;
-      })
-      .catch(() => caches.match(req).then((r) => r || caches.match('/')))
-  );
+  if (req.mode === 'navigate') {
+    e.respondWith(fetch(req).catch(() => caches.match('/offline.html')));
+    return;
+  }
+  if (SHELL.includes(url.pathname)) {
+    e.respondWith(caches.match(req).then((r) => r || fetch(req)));
+  }
 });
 
 // Push payload: { title, body, url, tag }
