@@ -3,18 +3,19 @@ import Logo from './logo'
 import { switchOrg } from '@/app/actions'
 import SignOutButton from './sign-out-button'
 import { InstallPrompt } from './pwa'
-import type { OrgMembership } from '@/lib/session'
+import { isPlatformAdmin, type OrgMembership } from '@/lib/session'
 import { fmt, todayInKuwait } from '@/lib/plan'
 
-export default function AppHeader({
+export default async function AppHeader({
   orgs,
   current,
   active,
 }: {
   orgs: OrgMembership[]
   current: OrgMembership
-  active: 'agenda' | 'campaigns' | 'team'
+  active: 'agenda' | 'campaigns' | 'team' | 'admin'
 }) {
+  const admin = await isPlatformAdmin()
   const today = fmt(todayInKuwait(), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
   return (
     <header className="hdr">
@@ -59,6 +60,11 @@ export default function AppHeader({
           <Link href="/team" aria-current={active === 'team' ? 'page' : undefined}>
             الفريق
           </Link>
+          {admin && (
+            <Link href="/admin" aria-current={active === 'admin' ? 'page' : undefined}>
+              الإدارة
+            </Link>
+          )}
         </nav>
       </div>
       <InstallPrompt />

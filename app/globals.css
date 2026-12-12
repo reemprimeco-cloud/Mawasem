@@ -335,3 +335,42 @@ a.back:hover { color: var(--ink); }
 @media (prefers-reduced-motion: reduce) {
   .alogo-tick, .alogo-hand, .alogo-pin, .alogo-word, .welcome-mark p, .welcome-in { animation: none; opacity: 1; }
 }
+
+/* Admin dashboard: a ledger page. Figures set like an almanac table, ruled. */
+.adm-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 22px 0 0; border-top: 3px double var(--ink); }
+.adm-stats > div { padding: 14px 0 12px; border-bottom: 1px solid var(--rule); }
+.adm-stats > div:nth-child(odd) { padding-inline-end: 14px; border-inline-end: 1px solid var(--rule); }
+.adm-stats > div:nth-child(even) { padding-inline-start: 14px; }
+.adm-stats dt { font-size: 13px; color: var(--mute); }
+.adm-stats dd { margin: 2px 0 0; font-size: 30px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.adm-stats dd.sub { font-size: 13px; font-weight: 400; color: var(--mute); }
+.adm-list { list-style: none; margin: 0; padding: 0; }
+.adm-list li { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--rule); font-size: 15px; }
+.adm-list li > :last-child { margin-inline-start: auto; }
+.adm-list .mute { color: var(--mute); }
+.adm-list .ok { color: var(--b-sage); }
+.adm-list .bad { color: var(--red); }
+.admin h4 { margin: 22px 0 0; font-size: 15px; }
+.adm-bars { list-style: none; margin: 8px 0 0; padding: 0; height: 150px; display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; align-items: end; }
+.adm-bars li { height: 100%; display: grid; grid-template-rows: auto 1fr auto; justify-items: center; align-items: end; font-variant-numeric: tabular-nums; }
+.adm-bars .bar-fill { width: 100%; max-width: 34px; min-height: 2px; background: var(--b-blue); align-self: end; }
+.adm-bars .n { font-size: 12px; color: var(--mute); }
+.adm-bars .w { font-size: 11px; color: var(--mute); margin-top: 6px; direction: ltr; }
+.adm-table { overflow-x: auto; }
+.adm-table table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.adm-table th { text-align: start; font-weight: 400; font-size: 13px; color: var(--mute); padding: 8px 10px 8px 0; border-bottom: 1px solid var(--ink); white-space: nowrap; }
+.adm-table td { padding: 10px 10px 10px 0; border-bottom: 1px solid var(--rule); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.adm-table td:first-child { white-space: normal; min-width: 140px; }
+@media (min-width: 1024px) {
+  .admin { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 64px; align-items: start; }
+  .adm-head, .adm-stats, .adm-orgs { grid-column: 1 / -1; }
+  .adm-stats { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .adm-stats > div, .adm-stats > div:nth-child(odd), .adm-stats > div:nth-child(even) { padding: 18px 18px 16px; border-inline-end: 1px solid var(--rule); }
+  .adm-stats > div:first-child { padding-inline-start: 0; }
+  .adm-stats > div:last-child { border-inline-end: 0; }
+  .adm-stats dt { font-size: 15px; }
+  .adm-stats dd { font-size: 40px; }
+  .adm-stats dd.sub { font-size: 15px; }
+  .adm-list li, .adm-table table { font-size: 17px; }
+  .adm-bars { height: 190px; }
+}

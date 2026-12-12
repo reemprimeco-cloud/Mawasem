@@ -51,3 +51,10 @@ export async function setOrgCookie(orgId: string) {
     maxAge: 60 * 60 * 24 * 365,
   })
 }
+
+// Platform admin (the app's operators). Checked in the database on every call.
+export const isPlatformAdmin = cache(async () => {
+  const { supabase } = await requireUser()
+  const { data } = await supabase.rpc('is_platform_admin')
+  return data === true
+})
