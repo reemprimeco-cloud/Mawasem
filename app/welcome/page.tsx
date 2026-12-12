@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import AnimatedLogo from '@/components/animated-logo'
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 
@@ -14,7 +15,7 @@ export default async function WelcomePage() {
   return (
     <main className="welcome">
       <div className="welcome-mark">
-        <img src="/logo/svg/mawasem-logo-stacked-paper.svg" alt="مواسم" width={652} height={412} />
+        <AnimatedLogo />
         <p lang="en" dir="ltr">
           Never miss an occasion
         </p>

@@ -272,19 +272,19 @@ a.back:hover { color: var(--ink); }
   display: grid; grid-template-rows: 1fr auto; place-items: center;
   background: #1f2a36; color: #e6e3dc; color-scheme: dark;
 }
-.welcome-mark { display: flex; flex-direction: column; align-items: center; gap: 28px; text-align: center; animation: welcome-in .9s cubic-bezier(.16, 1, .3, 1) both; }
-.welcome-mark img { width: min(64vw, 280px); height: auto; }
-.welcome-mark p { margin: 0; font-size: 18px; font-weight: 300; letter-spacing: .01em; color: #c9c6bf; }
+.welcome-mark { display: flex; flex-direction: column; align-items: center; gap: 28px; text-align: center; }
+.welcome-mark .alogo { width: min(64vw, 280px); height: auto; }
+.welcome-mark p { margin: 0; font-size: 18px; font-weight: 300; letter-spacing: .01em; color: #c9c6bf; animation: welcome-in .9s 1.45s cubic-bezier(.16, 1, .3, 1) both; }
 .welcome-in {
   min-height: 44px; padding: 10px 18px; display: inline-flex; align-items: center;
   font-size: 15px; color: #c9c6bf; text-decoration: underline; text-decoration-color: color-mix(in srgb, #c9c6bf 45%, transparent);
-  animation: welcome-in .9s .25s cubic-bezier(.16, 1, .3, 1) both;
+  animation: welcome-in .9s 1.7s cubic-bezier(.16, 1, .3, 1) both;
 }
 .welcome-in:hover { color: #fbfaf7; text-decoration-color: currentColor; }
 .welcome :focus-visible { outline-color: #fbfaf7; }
 @keyframes welcome-in { from { opacity: 0; transform: translateY(8px); } }
 @media (min-width: 1024px) {
-  .welcome-mark img { width: 340px; }
+  .welcome-mark .alogo { width: 340px; }
   .welcome-mark p { font-size: 21px; }
   .welcome-in { font-size: 16px; }
 }
@@ -318,4 +318,20 @@ a.back:hover { color: var(--ink); }
   .a2hs-body h2 { font-size: 19px; }
   .a2hs-body p, .a2hs-steps { font-size: 16px; }
   .notify-steps { font-size: 17px; }
+}
+
+/* Animated dial (welcome): ticks light around the face, the hand sweeps one
+   clockwise turn and settles on its brand position, then the wordmark rises. */
+.alogo { display: block; overflow: visible; }
+.alogo-tick { opacity: 0; animation: alogo-tick .5s cubic-bezier(.16, 1, .3, 1) forwards; }
+.alogo-hand, .alogo-pin { transform-box: view-box; transform-origin: 60px 60px; }
+.alogo-hand { animation: alogo-sweep 1.5s .2s cubic-bezier(.65, 0, .2, 1) both; }
+.alogo-pin { animation: alogo-pin .5s .1s cubic-bezier(.34, 1.56, .64, 1) both; }
+.alogo-word { animation: alogo-word .9s 1.05s cubic-bezier(.16, 1, .3, 1) both; }
+@keyframes alogo-tick { from { opacity: 0; } to { opacity: 1; } }
+@keyframes alogo-sweep { from { transform: rotate(-360deg); } to { transform: rotate(0deg); } }
+@keyframes alogo-pin { from { transform: scale(0); } }
+@keyframes alogo-word { from { opacity: 0; transform: translate(0, 230px); } to { opacity: 1; transform: translate(0, 214px); } }
+@media (prefers-reduced-motion: reduce) {
+  .alogo-tick, .alogo-hand, .alogo-pin, .alogo-word, .welcome-mark p, .welcome-in { animation: none; opacity: 1; }
 }
