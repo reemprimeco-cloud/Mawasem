@@ -101,6 +101,7 @@ export async function createPersonalOccasion(_prev: CreateState, form: FormData)
   if (error || !data) return { error: FAIL.error }
   await prefillFromType(ctx, data.id, 'personal_event')
   revalidatePath('/campaigns')
+  revalidatePath('/personal')
   revalidatePath('/')
   redirect(`/campaigns/${data.id}`)
 }
@@ -116,6 +117,7 @@ export async function deleteCampaign(id: string): Promise<SaveResult> {
     .eq('org_id', ctx.current.orgId)
   if (error || count !== 1) return FAIL
   revalidatePath('/campaigns')
+  revalidatePath('/personal')
   revalidatePath('/')
   return { ok: true }
 }

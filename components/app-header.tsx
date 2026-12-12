@@ -14,7 +14,7 @@ export default async function AppHeader({
 }: {
   orgs: OrgMembership[]
   current: OrgMembership
-  active: 'agenda' | 'campaigns' | 'team' | 'admin'
+  active: 'agenda' | 'personal' | 'campaigns' | 'team' | 'admin'
 }) {
   const admin = await isPlatformAdmin()
   const today = fmt(todayInKuwait(), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
@@ -54,6 +54,9 @@ export default async function AppHeader({
         <nav className="nav" aria-label="القائمة">
           <NavLink href="/" active={active === 'agenda'}>
             الأجندة
+          </NavLink>
+          <NavLink href="/personal" active={active === 'personal'}>
+            مناسباتي
           </NavLink>
           <NavLink href="/campaigns" active={active === 'campaigns'}>
             الحملات

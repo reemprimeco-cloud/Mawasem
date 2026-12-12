@@ -297,6 +297,7 @@ export function InstallPrompt() {
 type NState = 'loading' | 'install' | 'unsupported' | 'unavailable' | 'denied' | 'off' | 'on'
 
 // Tick box that subscribes this device to season reminders (30 and 14 days before).
+// Lives in the settings section at the foot of the pages (components/settings-section.tsx).
 export function NotifyToggle() {
   const [state, setState] = useState<NState>('loading')
   const [busy, setBusy] = useState(false)
@@ -359,7 +360,7 @@ export function NotifyToggle() {
   const canToggle = state === 'on' || state === 'off'
   return (
     <section className="sec notify" aria-labelledby="notify-h">
-      <h2 id="notify-h">التنبيهات</h2>
+      <h3 id="notify-h">التنبيهات</h3>
       <p className="note">نذكّرك قبل كل موسم بـ ٣٠ يوم وبـ ١٤ يوم، الساعة ٩ الصبح. النص على شاشة القفل عام، بدون أسماء أو كميات.</p>
 
       {state === 'install' && (

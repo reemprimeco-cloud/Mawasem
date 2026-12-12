@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import AppHeader from '@/components/app-header'
+import SettingsSection from '@/components/settings-section'
 import { CopyButton, InviteForm, RemoveForm, RenameOrgForm, RoleForm } from '@/components/forms'
 import { revokeInvite } from '@/app/actions'
 import { SITE_URL } from '@/lib/env'
@@ -102,6 +103,7 @@ export default async function TeamPage() {
             </section>
           )}
         </div>
+        <SettingsSection />
       </main>
     </>
   )

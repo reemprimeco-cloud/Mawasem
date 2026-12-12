@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import AppHeader from '@/components/app-header'
+import SettingsSection from '@/components/settings-section'
 import { requireOrg } from '@/lib/session'
 import { campaignState, steps, type Done } from '@/lib/campaign'
 import { fmt, parseDate, todayInKuwait } from '@/lib/plan'
@@ -26,7 +27,7 @@ export default async function CampaignsPage() {
       <main>
         <div className="wrap">
           {rows.length === 0 ? (
-            <div className="empty">ما عندك حملات. افتح الأجندة واضغط «جهّز» على أي مناسبة، أو أنشئ مناسبتك الخاصة.</div>
+            <div className="empty">ما عندك حملات. افتح الأجندة واضغط «جهّز» على أي مناسبة، أو أضف مناسبة من تاب «مناسباتي».</div>
           ) : (
             <section className="sec">
               <h3>
@@ -56,6 +57,7 @@ export default async function CampaignsPage() {
             </section>
           )}
         </div>
+        <SettingsSection />
       </main>
     </>
   )

@@ -6,7 +6,7 @@ export type Done = Partial<Record<StepKey, boolean>>
 
 export type Step = { k: StepKey; d: Date; n: string; p: string }
 
-// personal = an individual's own event: the last step is the event day, not a sale.
+// personal = the org's own occasion: the last step is the event day, not a sale.
 export function steps(saleDate: string, bufferDays: number, leadDays: number, personal = false): Step[] {
   const s = planSteps(parseDate(saleDate), bufferDays, leadDays)
   return [

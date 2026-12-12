@@ -2,10 +2,9 @@ import AppHeader from '@/components/app-header'
 import { requireOrg } from '@/lib/session'
 import Link from 'next/link'
 import { createCampaign } from '@/app/campaigns/actions'
-import PersonalOccasionForm from '@/components/personal-occasion-form'
-import { NotifyToggle } from '@/components/pwa'
+import SettingsSection from '@/components/settings-section'
 import { campaignState, steps, type Done } from '@/lib/campaign'
-import { daysBetween, fmt, isoDate, parseDate, planSteps, saleDateOf, todayInKuwait } from '@/lib/plan'
+import { daysBetween, fmt, parseDate, planSteps, saleDateOf, todayInKuwait } from '@/lib/plan'
 
 // Defaults from the prototype until per-org settings exist.
 const DEFAULT_BUFFER = 5
@@ -37,7 +36,7 @@ export default async function AgendaPage() {
     })
     .filter((r) => r.daysTo >= -1)
 
-  // The org's own personal occasions sit in the same months, marked «خاصة».
+  // The org's own occasions (created in the «مناسباتي» tab) sit in the same months, marked «خاصة».
   const own = (camps ?? [])
     .filter((c) => c.title !== null)
     .map((c) => {
@@ -65,8 +64,6 @@ export default async function AgendaPage() {
       <main>
         <div className="wrap agenda">
           <aside className="agenda-side">
-            {canEdit && <PersonalOccasionForm minDate={isoDate(today)} />}
-            <NotifyToggle />
             <p className="legend">
               «تقريبي»: المناسبات الهجرية حسب الحسابات الفلكية، وتتأكد برؤية الهلال. العودة للمدارس تاريخ متوقع. أيام العمل
               من الأحد إلى الخميس. المواعيد هنا محسوبة على تسليم قبل البيع بـ {DEFAULT_BUFFER} أيام وتنفيذ {DEFAULT_LEAD} أيام عمل، وتقدر تغيرها داخل كل حملة.
@@ -139,6 +136,7 @@ export default async function AgendaPage() {
           ))}
           </div>
         </div>
+        <SettingsSection />
       </main>
     </>
   )

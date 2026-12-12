@@ -198,18 +198,17 @@ a.back:hover { color: var(--ink); }
 .arow form { margin: 0; }
 .label { display: block; font-size: 13px; color: var(--mute); }
 
-/* Personal occasion form (agenda) */
+/* Personal occasion tab: the form, then the org's own occasions */
 .own .note{margin:4px 0 10px}
 .own-form{display:grid;grid-template-columns:minmax(0,1fr) 180px auto;gap:10px 14px;align-items:end}
 @media(max-width:560px){.own-form{grid-template-columns:minmax(0,1fr)}.own-form .btn{width:100%}}
 
-/* Phones and tablets: the agenda aside dissolves so the order stays form → months → legend. */
+/* Phones and tablets: the agenda aside dissolves so the order stays months → legend. */
 @media (max-width: 1023px) {
   .agenda { display: flex; flex-direction: column; }
   .agenda-side { display: contents; }
-  .agenda-side .own, .agenda-side .notify { order: 1; }
-  .agenda-main { order: 2; }
-  .agenda-side .legend { order: 3; }
+  .agenda-main { order: 1; }
+  .agenda-side .legend { order: 2; }
 }
 
 /* Desktop: a wider desk, larger type, two working columns. Mobile rules above stay untouched. */
@@ -251,12 +250,17 @@ a.back:hover { color: var(--ink); }
   .what p { font-size: 16px; margin-top: 4px; }
   .row p { font-size: 15px; }
 
-  /* Agenda: months on the start side, «مناسبتك الخاصة» and the legend pinned beside them */
+  /* Agenda: months on the start side, the legend pinned beside them */
   .agenda { display: grid; grid-template-columns: minmax(0, 1fr) 380px; column-gap: 64px; align-items: start; }
   .agenda-main { grid-column: 1; grid-row: 1; }
   .agenda-side { grid-column: 2; grid-row: 1; position: sticky; top: 24px; }
-  .agenda-side .legend { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--rule); }
-  .agenda-side .own { margin-top: 36px; }
+  .agenda-side .legend { margin-top: 36px; }
+
+  /* Personal occasions: the form on the start side, the org's own occasions beside it */
+  .personal { display: grid; grid-template-columns: 400px minmax(0, 1fr); column-gap: 64px; align-items: start; }
+  .personal > .ctitle, .personal > .lead { grid-column: 1 / -1; }
+  .personal > .own, .personal > .note { grid-column: 1; grid-row: 3; }
+  .personal > .p-list { grid-column: 2; grid-row: 3; }
   .own-form { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .own-form .btn { width: 100%; }
 
@@ -304,7 +308,12 @@ a.back:hover { color: var(--ink); }
   .welcome-in { font-size: 16px; }
 }
 
-/* Notifications tick box (agenda) */
+/* Settings: foot of the main pages, closed off from the content by a double rule like the header */
+.settings { margin-top: 48px; padding-top: 18px; border-top: 3px double var(--ink); }
+.settings h2 { margin: 0; font-size: 22px; line-height: 1.2; font-weight: 700; }
+.settings .notify { margin-top: 16px; max-width: 520px; }
+
+/* Notifications tick box (settings) */
 .notify .note { margin-top: 4px; }
 .notify-steps { margin: 10px 0 12px; padding-inline-start: 22px; font-size: 15px; }
 .notify-steps li + li { margin-top: 2px; }
@@ -333,6 +342,8 @@ a.back:hover { color: var(--ink); }
   .a2hs-body h2 { font-size: 19px; }
   .a2hs-body p, .a2hs-steps { font-size: 16px; }
   .notify-steps { font-size: 17px; }
+  .settings { margin-top: 72px; padding-top: 22px; }
+  .settings h2 { font-size: 26px; }
 }
 
 /* Animated dial (welcome): ticks light around the face, the hand sweeps one

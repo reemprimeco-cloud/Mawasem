@@ -15,16 +15,14 @@ function Submit() {
   )
 }
 
-// Individuals add their own event (a party, a wedding, a graduation at home)
-// and get the same reverse schedule and supplier messages as a business.
+// Anyone adds their own event (a party, a wedding, a launch, a graduation)
+// and gets the same reverse schedule and supplier messages as a campaign.
 export default function PersonalOccasionForm({ minDate }: { minDate: string }) {
   const [state, action] = useActionState<CreateState, FormData>(createPersonalOccasion, null)
   return (
     <section className="sec own" aria-labelledby="own-h">
-      <h2 id="own-h">
-        مناسبتك الخاصة<span>للأفراد</span>
-      </h2>
-      <p className="note">حفلة، عرس، تخرج، عيد ميلاد… سمّها واختر يومها، ونجهز لك قائمة تجهيز وجدول مواعيد ورسائل للموردين.</p>
+      <h3 id="own-h">مناسبة جديدة</h3>
+      <p className="note">حفلة، عرس، تخرج، افتتاح… سمّها واختر يومها، ونجهز لك قائمة تجهيز وجدول مواعيد ورسائل للموردين.</p>
       <form action={action} className="own-form">
         <div className="own-name">
           <label htmlFor="own-title">اسم المناسبة</label>
