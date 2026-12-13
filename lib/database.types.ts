@@ -547,6 +547,7 @@ export type Database = {
         }[]
       }
       admin_overview: { Args: never; Returns: Json }
+      admin_signups: { Args: never; Returns: Json }
       is_platform_admin: { Args: never; Returns: boolean }
       save_push_subscription: {
         Args: {

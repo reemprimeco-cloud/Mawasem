@@ -1,15 +1,17 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import SignupsChart, { type Range } from '@/components/signups-chart'
 import AppHeader from '@/components/app-header'
 import { isPlatformAdmin, requireOrg } from '@/lib/session'
 import TestPush from './test-push'
 
 export const metadata: Metadata = { title: 'الإدارة' }
 
+type Signups = { daily: { day: string; n: number }[]; monthly: { month: string; n: number }[] }
+
 type Overview = {
   today: string
   totals: Record<'users' | 'users_7d' | 'orgs' | 'campaigns' | 'upcoming' | 'personal' | 'devices' | 'device_users' | 'reminders_30d', number>
-  signups: { week: string; n: number }[]
   next_reminders: { day: string; kind: '30d' | '14d'; n: number }[]
   recent_reminders: { sent_at: string; kind: '30d' | '14d'; occasion: string; org: string }[]
   orgs: { name: string; created_at: string; members: number; campaigns: number; devices: number }[]
@@ -23,9 +25,29 @@ const day = (iso: string) =>
     timeZone: 'Asia/Kuwait', weekday: 'short', day: 'numeric', month: 'long',
   })
 // «7/12» (day/month) in plain digits; the Arabic locale's bidi marks scramble it to «712/».
-const weekLabel = (iso: string) => {
+const dm = (iso: string) => {
   const [, m, d] = iso.split('-')
   return `${Number(d)}/${Number(m)}`
+}
+const kw = (iso: string, opts: Intl.DateTimeFormatOptions) =>
+  new Date(`${iso.slice(0, 10)}T12:00:00+03:00`).toLocaleDateString('ar-KW-u-nu-latn', { timeZone: 'Asia/Kuwait', ...opts })
+
+// Signups as three simple ranges: 7 days and 30 days by day, 12 months by month.
+function signupRanges(sg: Signups): Range[] {
+  const bar = (n: number, label: string, title: string) => ({ n, nText: nf.format(n), label, title })
+  const days = sg.daily.map((d) => ({ ...d, title: kw(d.day, { weekday: 'long', day: 'numeric', month: 'long' }) }))
+  const week = days.slice(-7).map((d) => bar(d.n, kw(d.day, { weekday: 'short' }), d.title))
+  // 30 bars: name every 5th day counting back from today, so today is always labelled.
+  const month = days.map((d, i) => bar(d.n, (days.length - 1 - i) % 5 === 0 ? dm(d.day) : '', d.title))
+  const year = sg.monthly.map((m) =>
+    bar(m.n, kw(m.month, { month: 'long' }), kw(m.month, { month: 'long', year: 'numeric' })),
+  )
+  const sum = (bars: { n: number }[]) => nf.format(bars.reduce((a, b) => a + b.n, 0))
+  return [
+    { key: 'week', tab: 'أسبوع', caption: 'آخر ٧ أيام', total: sum(week), bars: week },
+    { key: 'month', tab: 'شهر', caption: 'آخر ٣٠ يوم', total: sum(month), bars: month },
+    { key: 'year', tab: 'سنة', caption: 'آخر ١٢ شهر', total: sum(year), bars: year },
+  ]
 }
 const stamp = (iso: string) =>
   new Date(iso).toLocaleString('ar-KW-u-nu-latn', {
@@ -35,11 +57,14 @@ const stamp = (iso: string) =>
 export default async function AdminPage() {
   const { supabase, orgs, current } = await requireOrg()
   if (!(await isPlatformAdmin())) notFound()
-  const { data, error } = await supabase.rpc('admin_overview')
-  if (error || !data) throw new Error('تعذر تحميل لوحة الإدارة')
+  const [{ data, error }, { data: sg, error: sgErr }] = await Promise.all([
+    supabase.rpc('admin_overview'),
+    supabase.rpc('admin_signups'),
+  ])
+  if (error || !data || sgErr || !sg) throw new Error('تعذر تحميل لوحة الإدارة')
   const o = data as unknown as Overview
   const t = o.totals
-  const maxSign = Math.max(1, ...o.signups.map((s) => s.n))
+  const ranges = signupRanges(sg as unknown as Signups)
 
   const stats: [string, number, string?][] = [
     ['المستخدمين', t.users, t.users_7d ? `+${nf.format(t.users_7d)} هالأسبوع` : undefined],
@@ -123,18 +148,7 @@ export default async function AdminPage() {
             )}
           </section>
 
-          <section className="sec adm-sign">
-            <h3>التسجيلات<span>آخر ٨ أسابيع</span></h3>
-            <ol className="adm-bars" aria-label="عدد المسجلين كل أسبوع">
-              {o.signups.map((s) => (
-                <li key={s.week} title={`${day(s.week)}: ${s.n}`}>
-                  <span className="n">{nf.format(s.n)}</span>
-                  <span className="bar-fill" style={{ height: `${Math.round((s.n / maxSign) * 100)}%` }} />
-                  <span className="w">{weekLabel(s.week)}</span>
-                </li>
-              ))}
-            </ol>
-          </section>
+          <SignupsChart ranges={ranges} />
 
           <section className="sec adm-orgs">
             <h3>الجهات<span>{nf.format(t.orgs)}</span></h3>

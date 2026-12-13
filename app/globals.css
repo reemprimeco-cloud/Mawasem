@@ -377,11 +377,18 @@ a.back:hover { color: var(--ink); }
 .adm-list .ok { color: var(--b-sage); }
 .adm-list .bad { color: var(--red); }
 .admin h4 { margin: 22px 0 0; font-size: 15px; }
-.adm-bars { list-style: none; margin: 8px 0 0; padding: 0; height: 150px; display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; align-items: end; }
+.adm-bars { list-style: none; margin: 8px 0 0; padding: 0; height: 150px; display: grid; gap: 8px; align-items: end; }
 .adm-bars li { height: 100%; display: grid; grid-template-rows: auto 1fr auto; justify-items: center; align-items: end; font-variant-numeric: tabular-nums; }
 .adm-bars .bar-fill { width: 100%; max-width: 34px; min-height: 2px; background: var(--b-blue); align-self: end; }
-.adm-bars .n { font-size: 12px; color: var(--mute); }
-.adm-bars .w { font-size: 11px; color: var(--mute); margin-top: 6px; direction: ltr; }
+.adm-bars .n { font-size: 12px; color: var(--mute); min-height: 1.6em; }
+/* Signups chart: «أسبوع / شهر / سنة» switch, a total, then the bars */
+.adm-sign .seg { margin-top: 12px; }
+.adm-sum { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 16px 0 0; color: var(--mute); font-size: 14px; }
+.adm-sum b { color: var(--ink); font-size: 30px; font-weight: 700; line-height: 1.1; }
+.adm-bars.month { gap: 3px; }
+.adm-bars.month .bar-fill { max-width: none; }
+.adm-bars .w { font-size: 11px; color: var(--mute); margin-top: 6px; direction: ltr; white-space: nowrap; min-height: 1.6em; }
+@media (max-width: 560px) { .adm-bars.year li:nth-child(odd) .w { visibility: hidden; } }
 .adm-table { overflow-x: auto; }
 .adm-table table { width: 100%; border-collapse: collapse; font-size: 15px; }
 .adm-table th { text-align: start; font-weight: 400; font-size: 13px; color: var(--mute); padding: 8px 10px 8px 0; border-bottom: 1px solid var(--ink); white-space: nowrap; }
@@ -398,6 +405,8 @@ a.back:hover { color: var(--ink); }
   .adm-stats dd { font-size: 40px; }
   .adm-stats dd.sub { font-size: 15px; }
   .adm-list li, .adm-table table { font-size: 17px; }
+  .adm-sum { font-size: 16px; }
+  .adm-sum b { font-size: 40px; }
   .adm-bars { height: 190px; }
 }
 
