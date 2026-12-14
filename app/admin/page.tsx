@@ -11,7 +11,7 @@ type Signups = { daily: { day: string; n: number }[]; monthly: { month: string; 
 
 type Overview = {
   today: string
-  totals: Record<'users' | 'users_7d' | 'orgs' | 'campaigns' | 'upcoming' | 'personal' | 'devices' | 'device_users' | 'reminders_30d', number>
+  totals: Record<'users' | 'users_active' | 'users_7d' | 'orgs' | 'campaigns' | 'upcoming' | 'personal' | 'devices' | 'device_users' | 'reminders_30d', number>
   next_reminders: { day: string; kind: '30d' | '14d'; n: number }[]
   recent_reminders: { sent_at: string; kind: '30d' | '14d'; occasion: string; org: string }[]
   orgs: { name: string; created_at: string; members: number; campaigns: number; devices: number }[]
@@ -67,7 +67,8 @@ export default async function AdminPage() {
   const ranges = signupRanges(sg as unknown as Signups)
 
   const stats: [string, number, string?][] = [
-    ['المستخدمين', t.users, t.users_7d ? `+${nf.format(t.users_7d)} هالأسبوع` : undefined],
+    // Signed up vs. actually set up: a user is active once they created or joined an org.
+    ['المستخدمين', t.users, t.users > t.users_active ? `${nf.format(t.users_active)} فعّالين · ${nf.format(t.users - t.users_active)} ما كملوا` : undefined],
     ['الجهات', t.orgs],
     ['الحملات', t.campaigns, `${nf.format(t.upcoming)} قادمة`],
     ['مناسبات خاصة', t.personal],
