@@ -1,7 +1,8 @@
 // Stacked logo (paper on dark) drawn inline so the dial can move on launch:
 // the ticks light up around the face, the hand sweeps one turn and settles
 // at its brand position, then the wordmark rises. Ends exactly on the
-// static logo; reduced-motion users get the static logo.
+// static logo; reduced-motion users get the static logo. Tick delays live in
+// globals.css (nth-child): inline style attributes are blocked by the page's CSP.
 const TICKS: [number, number, number, number][] = [
   [60, 24, 60, 10],
   [78, 28.82, 85, 16.7],
@@ -25,7 +26,7 @@ export default function AnimatedLogo({ className }: { className?: string }) {
       <svg x="240.99" y="0" width="170" height="170" viewBox="0 0 120 120" overflow="visible">
         <g stroke="#fbfaf7" strokeWidth="6" strokeLinecap="round">
           {TICKS.map(([x1, y1, x2, y2], i) => (
-            <line key={i} className="alogo-tick" style={{ animationDelay: `${120 + i * 55}ms` }} x1={x1} y1={y1} x2={x2} y2={y2} />
+            <line key={i} className="alogo-tick" x1={x1} y1={y1} x2={x2} y2={y2} />
           ))}
         </g>
         <line className="alogo-hand" x1="60" y1="60" x2="35" y2="16.7" stroke="#b8925a" strokeWidth="9" strokeLinecap="round" />

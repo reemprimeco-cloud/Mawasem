@@ -9,10 +9,28 @@ import { IconClose } from '@/components/icons'
 
 const VAPID = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY ?? ''
 const DISMISS_KEY = 'mw_install_dismissed'
-const DISMISS_DAYS = 14
+const DISMISS_DAYS = 30
 const OPEN_EVENT = 'mw:install'
 
 type InstallEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: string }> }
+
+// The install sheet offers itself at most once per DISMISS_DAYS. The stamp is written when the
+// sheet is shown (not only when it is closed), so ignoring it never brings it back on the next
+// page or the next sign-in. Without usable storage (private mode) we can't remember, so we
+// don't offer on our own; the manual opener still works.
+function offeredRecently(): boolean {
+  try {
+    return Date.now() - Number(localStorage.getItem(DISMISS_KEY) ?? 0) < DISMISS_DAYS * 864e5
+  } catch {
+    return true
+  }
+}
+
+function stampOffered() {
+  try {
+    localStorage.setItem(DISMISS_KEY, String(Date.now()))
+  } catch {}
+}
 
 function isIOS() {
   const ua = navigator.userAgent
@@ -213,16 +231,23 @@ export function InstallPrompt() {
 
   useEffect(() => {
     if (isStandalone()) return
-    const dismissed = Number(localStorage.getItem(DISMISS_KEY) ?? 0)
-    const recentlyDismissed = Date.now() - dismissed < DISMISS_DAYS * 864e5
+    const recently = offeredRecently()
 
     let timer: ReturnType<typeof setTimeout> | undefined
-    if (isIOS() && !recentlyDismissed) timer = setTimeout(() => setMode('ios'), 1500)
+    if (isIOS() && !recently) {
+      timer = setTimeout(() => {
+        stampOffered()
+        setMode('ios')
+      }, 1500)
+    }
 
     const onPrompt = (e: Event) => {
       e.preventDefault()
       setDeferred(e as InstallEvent)
-      if (!recentlyDismissed) setMode('native')
+      if (!recently) {
+        stampOffered()
+        setMode('native')
+      }
     }
     const onOpen = () => setMode(isIOS() ? 'ios' : 'native')
     const onInstalled = () => setMode('hidden')
@@ -238,7 +263,7 @@ export function InstallPrompt() {
   }, [])
 
   const dismiss = () => {
-    localStorage.setItem(DISMISS_KEY, String(Date.now()))
+    stampOffered()
     setMode('hidden')
   }
 

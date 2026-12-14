@@ -27,21 +27,24 @@ export default function SignupsChart({ ranges }: { ranges: Range[] }) {
         <span>إجمالي المسجلين</span>
         <b className="n">{r.total}</b>
       </p>
-      <ol
-        className={`adm-bars ${r.key}`}
-        style={{ gridTemplateColumns: `repeat(${r.bars.length}, minmax(0, 1fr))` }}
-        aria-label={`عدد المسجلين، ${r.caption}`}
-      >
-        {r.bars.map((b, i) => (
+      <ol className={`adm-bars ${r.key}`} aria-label={`عدد المسجلين، ${r.caption}`}>
+        {r.bars.map((b, i) => {
+          // The bar is an SVG rect, not an inline style: the page's CSP has no 'unsafe-inline'
+          // for styles, so a style="" attribute in server HTML is blocked in production.
+          const pct = b.n ? Math.max(1, Math.round((b.n / max) * 100)) : 0
+          return (
           <li key={i} title={`${b.title}: ${b.nText}`}>
             <span className="n">{b.n ? b.nText : ''}</span>
-            <span className="bar-fill" style={{ height: `${Math.round((b.n / max) * 100)}%` }} />
+            <svg className="bar-fill" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+              <rect x="0" y={100 - pct} width="100" height={pct} />
+            </svg>
             <span className="w">{b.label}</span>
             <span className="sr">
               {b.title}: {b.nText}
             </span>
           </li>
-        ))}
+          )
+        })}
       </ol>
     </section>
   )

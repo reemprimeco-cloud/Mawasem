@@ -357,6 +357,17 @@ a.back:hover { color: var(--ink); }
    clockwise turn and settles on its brand position, then the wordmark rises. */
 .alogo { display: block; overflow: visible; }
 .alogo-tick { opacity: 0; animation: alogo-tick .5s cubic-bezier(.16, 1, .3, 1) forwards; }
+.alogo-tick:nth-child(1) { animation-delay: 120ms; }
+.alogo-tick:nth-child(2) { animation-delay: 175ms; }
+.alogo-tick:nth-child(3) { animation-delay: 230ms; }
+.alogo-tick:nth-child(4) { animation-delay: 285ms; }
+.alogo-tick:nth-child(5) { animation-delay: 340ms; }
+.alogo-tick:nth-child(6) { animation-delay: 395ms; }
+.alogo-tick:nth-child(7) { animation-delay: 450ms; }
+.alogo-tick:nth-child(8) { animation-delay: 505ms; }
+.alogo-tick:nth-child(9) { animation-delay: 560ms; }
+.alogo-tick:nth-child(10) { animation-delay: 615ms; }
+.alogo-tick:nth-child(11) { animation-delay: 670ms; }
 .alogo-hand, .alogo-pin { transform-box: view-box; transform-origin: 60px 60px; }
 .alogo-hand { animation: alogo-sweep 1.5s .2s cubic-bezier(.65, 0, .2, 1) both; }
 .alogo-pin { animation: alogo-pin .5s .1s cubic-bezier(.34, 1.56, .64, 1) both; }
@@ -384,9 +395,10 @@ a.back:hover { color: var(--ink); }
 .adm-list .ok { color: var(--b-sage); }
 .adm-list .bad { color: var(--red); }
 .admin h4 { margin: 22px 0 0; font-size: 15px; }
-.adm-bars { list-style: none; margin: 8px 0 0; padding: 0; height: 150px; display: grid; gap: 8px; align-items: end; }
+.adm-bars { list-style: none; margin: 8px 0 0; padding: 0; height: 150px; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; align-items: end; }
 .adm-bars li { height: 100%; display: grid; grid-template-rows: auto 1fr auto; justify-items: center; align-items: end; font-variant-numeric: tabular-nums; }
-.adm-bars .bar-fill { width: 100%; max-width: 34px; min-height: 2px; background: var(--b-blue); align-self: end; }
+/* Bar = SVG rect (no inline style: CSP). The 2px bottom border keeps a baseline under empty days. */
+.adm-bars .bar-fill { display: block; box-sizing: border-box; width: 100%; height: 100%; max-width: 34px; fill: var(--b-blue); border-bottom: 2px solid var(--b-blue); }
 .adm-bars .n { font-size: 12px; color: var(--mute); min-height: 1.6em; }
 /* Signups chart: «أسبوع / شهر / سنة» switch, a total, then the bars */
 .adm-sign .seg { margin-top: 12px; }
