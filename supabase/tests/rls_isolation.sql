@@ -369,5 +369,55 @@ begin
 end $$;
 
 reset role;
+
+-- ---------- feedback: RPC only ----------
+-- No direct table access; a brand-new user is not due; an answer is saved with the org only
+-- if the user is a member of it; non-admins cannot read the answers.
+select set_config('request.jwt.claims',
+  '{"sub":"00000000-0000-0000-0000-00000000000a","role":"authenticated"}', true);
+set local role authenticated;
+do $$
+begin
+  begin
+    perform 1 from public.feedback;
+    raise exception 'FAIL: direct feedback read';
+  exception when insufficient_privilege then null;
+  end;
+  begin
+    insert into public.feedback (user_id, rating) values ((select auth.uid()), 5);
+    raise exception 'FAIL: direct feedback insert';
+  exception when insufficient_privilege then null;
+  end;
+  if public.feedback_due() then raise exception 'FAIL: brand-new user is due for feedback'; end if;
+  perform public.submit_feedback(5, 'good', current_setting('t.org_a')::uuid);
+  begin
+    perform public.submit_feedback(null, '  ', null);
+    raise exception 'FAIL: empty feedback accepted';
+  exception when sqlstate '22023' then null;
+  end;
+  begin
+    perform public.admin_feedback();
+    raise exception 'FAIL: non-admin read feedback';
+  exception when sqlstate '42501' then null;
+  end;
+end $$;
+reset role;
+
+-- B is not a member of org A: the answer is kept, the org is not.
+select set_config('request.jwt.claims',
+  '{"sub":"00000000-0000-0000-0000-00000000000b","role":"authenticated"}', true);
+set local role authenticated;
+select public.submit_feedback(3, 'ok', current_setting('t.org_a')::uuid);
+reset role;
+do $$
+begin
+  if (select org_id from public.feedback where user_id = '00000000-0000-0000-0000-00000000000b') is not null then
+    raise exception 'FAIL: feedback kept an org the user does not belong to';
+  end if;
+  if (select org_id from public.feedback where user_id = '00000000-0000-0000-0000-00000000000a') is distinct from current_setting('t.org_a')::uuid then
+    raise exception 'FAIL: feedback lost the member org';
+  end if;
+end $$;
+
 select 'RLS isolation: all checks passed' as result;
 rollback;

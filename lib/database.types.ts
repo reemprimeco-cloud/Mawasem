@@ -239,6 +239,61 @@ export type Database = {
           },
         ]
       }
+      feedback: {
+        Row: {
+          created_at: string
+          id: string
+          message: string | null
+          org_id: string | null
+          rating: number | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          message?: string | null
+          org_id?: string | null
+          rating?: number | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          message?: string | null
+          org_id?: string | null
+          rating?: number | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "feedback_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      feedback_prompts: {
+        Row: {
+          answered_at: string | null
+          dismissed_at: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          answered_at?: string | null
+          dismissed_at?: string | null
+          user_id: string
+        }
+        Update: {
+          answered_at?: string | null
+          dismissed_at?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       hint_rules: {
         Row: {
           campaign_type: string | null
@@ -590,6 +645,13 @@ export type Database = {
       }
       admin_overview: { Args: never; Returns: Json }
       admin_signups: { Args: never; Returns: Json }
+      admin_feedback: { Args: never; Returns: Json }
+      dismiss_feedback: { Args: never; Returns: undefined }
+      feedback_due: { Args: never; Returns: boolean }
+      submit_feedback: {
+        Args: { p_message: string | null; p_org: string; p_rating: number | null }
+        Returns: undefined
+      }
       is_platform_admin: { Args: never; Returns: boolean }
       save_push_subscription: {
         Args: {

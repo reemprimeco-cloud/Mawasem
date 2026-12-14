@@ -1,6 +1,7 @@
 import AppHeader from '@/components/app-header'
 import { requireOrg } from '@/lib/session'
 import Link from 'next/link'
+import FeedbackCard from '@/components/feedback-card'
 import { createCampaign } from '@/app/campaigns/actions'
 import { campaignState, steps, type Done } from '@/lib/campaign'
 import { daysBetween, fmt, parseDate, planSteps, saleDateOf, todayInKuwait } from '@/lib/plan'
@@ -19,6 +20,9 @@ function monthCount(list: { t: 'occ' | 'own' | 'hol' }[]): string {
 
 export default async function AgendaPage() {
   const { supabase, orgs, current } = await requireOrg()
+
+  // Is this user due for the feedback card? Asked in parallel with the agenda data.
+  const feedbackDue = supabase.rpc('feedback_due')
 
   const { data: occasions, error } = await supabase
     .from('occasions')
@@ -45,6 +49,8 @@ export default async function AgendaPage() {
     .eq('org_id', current.orgId)
   const hasCampaign = new Set((camps ?? []).map((c) => c.occasion_id))
   const canEdit = current.role !== 'viewer'
+
+  const showFeedback = (await feedbackDue).data === true
 
   const today = todayInKuwait()
   const rows = (occasions ?? [])
@@ -106,6 +112,7 @@ export default async function AgendaPage() {
             </p>
           </aside>
           <div className="agenda-main">
+          {showFeedback && <FeedbackCard />}
           {months.size === 0 && <p className="empty">لا توجد مناسبات قادمة.</p>}
           {[...months].map(([month, list]) => (
             <section className="month" key={month}>

@@ -160,6 +160,14 @@ input[dir='ltr'] { text-align: left; }
 .arow.hday .day b { color: var(--mute); }
 .legend { font-size: 13px; color: var(--mute); margin: 18px 0 0; }
 
+/* Feedback card on the agenda: asked once, after a week of use and more than one campaign */
+.fb { margin: 18px 0 0; padding: 14px 0 16px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); }
+.fb h3 { margin: 0; font-size: 17px; font-weight: 600; }
+.fb p { margin: 4px 0 0; font-size: 14px; color: var(--mute); }
+.fb .seg { margin-top: 6px; }
+.fb-ends { display: flex; justify-content: space-between; font-size: 12px; color: var(--mute); margin-top: 4px; }
+.fb textarea { min-height: 120px; margin-top: 6px; }
+
 .check { display: flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 10px; font-size: 15px; cursor: pointer; }
 .check input { width: 20px; height: 20px; margin: 0; accent-color: var(--b-blue); }
 
@@ -255,6 +263,10 @@ a.back:hover { color: var(--ink); }
   .day small { font-size: 15px; }
   .what b { font-size: 21px; }
   .what p { font-size: 16px; margin-top: 4px; }
+  .fb h3 { font-size: 21px; }
+  .fb p, .fb-ends { font-size: 16px; }
+  .adm-fb-head { font-size: 16px; }
+  .adm-fb-msg { font-size: 18px; }
   .row p { font-size: 15px; }
 
   /* Agenda: months on the start side, the legend pinned beside them */
@@ -408,6 +420,11 @@ a.back:hover { color: var(--ink); }
 .adm-bars.month .bar-fill { max-width: none; }
 .adm-bars .w { font-size: 11px; color: var(--mute); margin-top: 6px; direction: ltr; white-space: nowrap; min-height: 1.6em; }
 @media (max-width: 560px) { .adm-bars.year li:nth-child(odd) .w { visibility: hidden; } }
+.adm-fb-list { list-style: none; margin: 0; padding: 0; }
+.adm-fb-list li { padding: 12px 0; border-bottom: 1px solid var(--rule); }
+.adm-fb-head { display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: baseline; font-size: 14px; }
+.adm-fb-head .mute { color: var(--mute); }
+.adm-fb-msg { margin: 6px 0 0; font-size: 16px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
 .adm-table { overflow-x: auto; }
 .adm-table table { width: 100%; border-collapse: collapse; font-size: 15px; }
 .adm-table th { text-align: start; font-weight: 400; font-size: 13px; color: var(--mute); padding: 8px 10px 8px 0; border-bottom: 1px solid var(--ink); white-space: nowrap; }
@@ -415,7 +432,7 @@ a.back:hover { color: var(--ink); }
 .adm-table td:first-child { white-space: normal; min-width: 140px; }
 @media (min-width: 1024px) {
   .admin { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 64px; align-items: start; }
-  .adm-head, .adm-stats, .adm-orgs { grid-column: 1 / -1; }
+  .adm-head, .adm-stats, .adm-orgs, .adm-fb { grid-column: 1 / -1; }
   .adm-stats { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .adm-stats > div, .adm-stats > div:nth-child(odd), .adm-stats > div:nth-child(even) { padding: 18px 18px 16px; border-inline-end: 1px solid var(--rule); }
   .adm-stats > div:first-child { padding-inline-start: 0; }

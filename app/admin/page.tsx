@@ -9,6 +9,14 @@ export const metadata: Metadata = { title: 'الإدارة' }
 
 type Signups = { daily: { day: string; n: number }[]; monthly: { month: string; n: number }[] }
 
+type FeedbackAdmin = {
+  count: number
+  avg: number | null
+  eligible: number
+  answered: number
+  items: { id: string; rating: number | null; message: string | null; created_at: string; org: string | null; email: string | null }[]
+}
+
 type Overview = {
   today: string
   totals: Record<'users' | 'users_active' | 'users_7d' | 'orgs' | 'campaigns' | 'upcoming' | 'personal' | 'devices' | 'device_users' | 'reminders_30d', number>
@@ -57,11 +65,14 @@ const stamp = (iso: string) =>
 export default async function AdminPage() {
   const { supabase, orgs, current } = await requireOrg()
   if (!(await isPlatformAdmin())) notFound()
-  const [{ data, error }, { data: sg, error: sgErr }] = await Promise.all([
+  const [{ data, error }, { data: sg, error: sgErr }, { data: fbData }] = await Promise.all([
     supabase.rpc('admin_overview'),
     supabase.rpc('admin_signups'),
+    supabase.rpc('admin_feedback'),
   ])
   if (error || !data || sgErr || !sg) throw new Error('تعذر تحميل لوحة الإدارة')
+  // Feedback is secondary: if it fails the rest of the dashboard still loads.
+  const fb = (fbData ?? null) as unknown as FeedbackAdmin | null
   const o = data as unknown as Overview
   const t = o.totals
   const ranges = signupRanges(sg as unknown as Signups)
@@ -150,6 +161,46 @@ export default async function AdminPage() {
           </section>
 
           <SignupsChart ranges={ranges} />
+
+          <section className="sec adm-fb">
+            <h3>
+              آراء المستخدمين
+              {fb && <span>{nf.format(fb.count)} رد{fb.avg !== null ? ` · المتوسط ${fb.avg}/5` : ''}</span>}
+            </h3>
+            {!fb ? (
+              <p className="note">تعذر تحميل الآراء.</p>
+            ) : (
+              <>
+                <p className="note">
+                  يظهر الطلب للمستخدم بعد أسبوع من الاستخدام وإنشاء أكثر من حملة. {nf.format(fb.eligible)} مؤهل،{' '}
+                  {nf.format(fb.answered)} جاوب.
+                </p>
+                {fb.items.length === 0 ? (
+                  <p className="note">ما وصل أي رأي للحين.</p>
+                ) : (
+                  <ul className="adm-fb-list">
+                    {fb.items.map((f) => (
+                      <li key={f.id}>
+                        <div className="adm-fb-head">
+                          <b className="n">{f.rating ? `${f.rating}/5` : 'بدون تقييم'}</b>
+                          <span>
+                            <bdi>{f.org ?? '—'}</bdi>
+                          </span>
+                          {f.email && (
+                            <span className="mute">
+                              <bdi dir="ltr">{f.email}</bdi>
+                            </span>
+                          )}
+                          <span className="mute">{stamp(f.created_at)}</span>
+                        </div>
+                        {f.message && <p className="adm-fb-msg">{f.message}</p>}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </>
+            )}
+          </section>
 
           <section className="sec adm-orgs">
             <h3>الجهات<span>{nf.format(t.orgs)}</span></h3>
