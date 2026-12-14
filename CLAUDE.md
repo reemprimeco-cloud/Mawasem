@@ -88,3 +88,4 @@ Owner: Reem (Reemora). Reply to her in Arabic (Gulf/Kuwaiti, clear MSA for UI co
 - Final project name/ref of the Supabase project.
 - Domain to use (temporary vercel.app is fine at first).
 - Whether to add per-user reminder preferences (e.g. only 14 days) in v1.
+- Before launch (deferred by Reem, 2026-12-14): sign-in codes are the first limit on the free plans. Resend free = 100 emails/day, 3000/month (used 23/3000 on 12-14); Supabase Auth email limit is set to 30/hour; DB is 13 MB of 500 MB, 50k MAU quota. Login calls Supabase from the browser (`signInWithOtp`), so an in-app cap can't work; options: Resend webhook -> Edge Function counter + admin card «إيميلات اليوم X/100» + push alert at 80, lower the Auth rate limit in Supabase settings, upgrade Resend. Supabase Pro is advised at launch for backups and no pausing.
