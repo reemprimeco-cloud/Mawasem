@@ -151,6 +151,13 @@ input[dir='ltr'] { text-align: left; }
 .what b { font-weight: 600; font-size: 17px; }
 .what p { margin: 2px 0 0; font-size: 13px; color: var(--mute); }
 .late { color: var(--red) !important; }
+/* Holidays: inside an occasion's row (ink, set apart by a hairline) or as their own muted row */
+.what .hol { margin-top: 8px; padding-top: 6px; border-top: 1px solid var(--rule); }
+.what .hol p { margin: 0; }
+.what .hol p + p { margin-top: 2px; }
+.what .hol p:first-child { color: var(--ink); }
+.what .hk { font-weight: 600; }
+.arow.hday .day b { color: var(--mute); }
 .legend { font-size: 13px; color: var(--mute); margin: 18px 0 0; }
 
 .check { display: flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 10px; font-size: 15px; cursor: pointer; }

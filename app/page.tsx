@@ -4,10 +4,18 @@ import Link from 'next/link'
 import { createCampaign } from '@/app/campaigns/actions'
 import { campaignState, steps, type Done } from '@/lib/campaign'
 import { daysBetween, fmt, parseDate, planSteps, saleDateOf, todayInKuwait } from '@/lib/plan'
+import { daysLabel, HOLIDAY_KIND, rangeLabel, spanDays, type Holiday } from '@/lib/holidays'
 
 // Defaults from the prototype until per-org settings exist.
 const DEFAULT_BUFFER = 5
 const DEFAULT_LEAD = 7
+
+/** «٣ مناسبة · ١ عطلة» in the month heading: holidays are counted apart from occasions. */
+function monthCount(list: { t: 'occ' | 'own' | 'hol' }[]): string {
+  const hol = list.filter((r) => r.t === 'hol').length
+  const occ = list.length - hol
+  return [occ > 0 ? `${occ} مناسبة` : '', hol > 0 ? `${hol} عطلة` : ''].filter(Boolean).join(' · ')
+}
 
 export default async function AgendaPage() {
   const { supabase, orgs, current } = await requireOrg()
@@ -17,6 +25,19 @@ export default async function AgendaPage() {
     .select('id, name_ar, kind, group_tag, date, prep_days, approx')
     .order('date')
   if (error) throw new Error('تعذر تحميل المناسبات')
+
+  // Official + school holidays. Secondary data: if it fails the agenda still renders without them.
+  const { data: holidayRows, error: holidayError } = await supabase
+    .from('public_holidays')
+    .select('id, name_ar, kind, start_date, end_date, approx, occasion_id, note')
+    .order('start_date')
+  if (holidayError) console.error('public_holidays', holidayError.message)
+  const holidays: Holiday[] = holidayRows ?? []
+  // Holidays tied to an occasion (Eid, New Year…) show inside that occasion's row.
+  const holidaysOf = new Map<string, Holiday[]>()
+  for (const h of holidays) {
+    if (h.occasion_id) holidaysOf.set(h.occasion_id, [...(holidaysOf.get(h.occasion_id) ?? []), h])
+  }
 
   const { data: camps } = await supabase
     .from('campaigns')
@@ -45,10 +66,25 @@ export default async function AgendaPage() {
     })
     .filter((r) => r.daysTo >= -1)
 
-  type Row = ({ t: 'occ' } & (typeof rows)[number]) | ({ t: 'own' } & (typeof own)[number])
+  // Holidays with no occasion of their own (Isra and Mi'raj, school breaks) get their own rows.
+  const standalone = holidays
+    .filter((h) => h.occasion_id === null)
+    .map((h) => {
+      const date = parseDate(h.start_date)
+      const end = parseDate(h.end_date)
+      return { h, date, end, daysTo: daysBetween(today, date), endsIn: daysBetween(today, end) }
+    })
+    .filter((r) => r.endsIn >= 0)
+
+  type Row =
+    | ({ t: 'occ' } & (typeof rows)[number])
+    | ({ t: 'own' } & (typeof own)[number])
+    | ({ t: 'hol' } & (typeof standalone)[number])
+  // Array sort is stable: on the same day occasions come before holidays.
   const all: Row[] = [
     ...rows.map((r) => ({ t: 'occ' as const, ...r })),
     ...own.map((r) => ({ t: 'own' as const, ...r })),
+    ...standalone.map((r) => ({ t: 'hol' as const, ...r })),
   ].sort((a, b) => a.date.getTime() - b.date.getTime())
 
   const months = new Map<string, Row[]>()
@@ -64,7 +100,8 @@ export default async function AgendaPage() {
         <div className="wrap agenda">
           <aside className="agenda-side">
             <p className="legend">
-              «تقريبي»: المناسبات الهجرية حسب الحسابات الفلكية، وتتأكد برؤية الهلال. العودة للمدارس تاريخ متوقع. أيام العمل
+              «تقريبي»: المناسبات الهجرية حسب الحسابات الفلكية، وتتأكد برؤية الهلال. العودة للمدارس تاريخ متوقع. العطل الرسمية من قرارات
+              مجلس الوزراء، وعطل المدارس من تقويم وزارة التربية؛ «تقريبي» فيها يعني ما صدر إعلان بعد. أيام العمل
               من الأحد إلى الخميس. المواعيد هنا محسوبة على تسليم قبل البيع بـ {DEFAULT_BUFFER} أيام وتنفيذ {DEFAULT_LEAD} أيام عمل، وتقدر تغيرها داخل كل حملة.
             </p>
           </aside>
@@ -74,7 +111,7 @@ export default async function AgendaPage() {
             <section className="month" key={month}>
               <h2>
                 {month}
-                <span>{list.length} مناسبة</span>
+                <span>{monthCount(list)}</span>
               </h2>
               {list.map((r) => {
                 if (r.t === 'own') {
@@ -99,7 +136,29 @@ export default async function AgendaPage() {
                     </div>
                   )
                 }
+                if (r.t === 'hol') {
+                  const { h, date, end, daysTo } = r
+                  return (
+                    <div className="arow hday" key={h.id}>
+                      <div className="day n">
+                        <b>{date.getUTCDate()}</b>
+                        <small>{fmt(date, { weekday: 'short' })}</small>
+                      </div>
+                      <div className="what">
+                        <b>{h.name_ar}</b>
+                        <span className="tag">{HOLIDAY_KIND[h.kind] ?? h.kind}</span>
+                        {h.approx && <span className="tag">تقريبي</span>}
+                        <p className="n">{daysTo <= 0 ? 'جارية الآن' : `بعد ${daysTo} يوم`}</p>
+                        <p className="n">
+                          {rangeLabel(date, end)} · {daysLabel(spanDays(date, end))}
+                        </p>
+                        {h.note && <p>{h.note}</p>}
+                      </div>
+                    </div>
+                  )
+                }
                 const { o, date, sale, quote, daysTo, quoteLeft } = r
+                const hols = holidaysOf.get(o.id) ?? []
                 return (
                 <div className={`arow${canEdit ? ' has-btn' : ''}`} key={o.id}>
                   <div className="day n">
@@ -119,6 +178,17 @@ export default async function AgendaPage() {
                         ? `فات موعد طلب عرض السعر بـ ${-quoteLeft} يوم`
                         : `اطلب عرض السعر قبل ${fmt(quote, { day: 'numeric', month: 'long' })} · باقي ${quoteLeft} يوم`}
                     </p>
+                    {hols.map((h) => (
+                      <div className="hol" key={h.id}>
+                        <p>
+                          <span className="hk">{HOLIDAY_KIND[h.kind] ?? h.kind}</span>:{' '}
+                          {rangeLabel(parseDate(h.start_date), parseDate(h.end_date))} ·{' '}
+                          {daysLabel(spanDays(parseDate(h.start_date), parseDate(h.end_date)))}
+                          {h.approx && !o.approx ? ' · تقريبي' : ''}
+                        </p>
+                        {h.note && <p>{h.note}</p>}
+                      </div>
+                    ))}
                   </div>
                   {canEdit && (
                     <form action={createCampaign}>

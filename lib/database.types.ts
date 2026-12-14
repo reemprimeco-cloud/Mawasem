@@ -406,6 +406,48 @@ export type Database = {
         }
         Relationships: []
       }
+      public_holidays: {
+        Row: {
+          approx: boolean
+          end_date: string
+          id: string
+          kind: string
+          name_ar: string
+          note: string | null
+          occasion_id: string | null
+          start_date: string
+        }
+        ComputedFields: never
+        Insert: {
+          approx?: boolean
+          end_date: string
+          id: string
+          kind: string
+          name_ar: string
+          note?: string | null
+          occasion_id?: string | null
+          start_date: string
+        }
+        Update: {
+          approx?: boolean
+          end_date?: string
+          id?: string
+          kind?: string
+          name_ar?: string
+          note?: string | null
+          occasion_id?: string | null
+          start_date?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "public_holidays_occasion_id_fkey"
+            columns: ["occasion_id"]
+            isOneToOne: false
+            referencedRelation: "occasions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       push_subscriptions: {
         Row: {
           auth: string
